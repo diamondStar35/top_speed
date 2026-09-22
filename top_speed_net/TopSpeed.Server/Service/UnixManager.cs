@@ -606,6 +606,10 @@ namespace TopSpeed.Server.Service
             AppendKey(plist, "UserName", owner);
             plist.Append("  <key>RunAtLoad</key>\n  <true/>\n");
             plist.Append("  <key>KeepAlive</key>\n  <true/>\n");
+            // Without it launchd kills everything the server started once the server exits, and
+            // the updater is started by the server and has to outlive it. The systemd unit says
+            // the same with KillMode=process.
+            plist.Append("  <key>AbandonProcessGroup</key>\n  <true/>\n");
             // Launchd's own ten seconds, stated rather than relied on. It used to be raised far
             // past that to cover an update being written, which the wait in front of the server
             // now covers directly and only for as long as it actually takes.

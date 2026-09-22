@@ -75,10 +75,23 @@ namespace TopSpeed.Server.Logging
             if ((_enabledLevels & level) == 0)
                 return;
 
-            Write(level, message);
+            Write(level, message, toConsole: true);
         }
 
-        private void Write(LogLevel level, string message)
+        /// <summary>
+        /// Puts a message in the log file and nowhere else, for one the caller has already put on
+        /// the console in its own words. Logged the ordinary way it was heard twice in a row,
+        /// once as the caller said it and once with its level in front.
+        /// </summary>
+        public void LogToFileOnly(LogLevel level, string message)
+        {
+            if ((_enabledLevels & level) == 0)
+                return;
+
+            Write(level, message, toConsole: false);
+        }
+
+        private void Write(LogLevel level, string message, bool toConsole)
         {
             var timestamp = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff", CultureInfo.InvariantCulture);
             var levelTag = level.ToString().ToLowerInvariant();
@@ -87,7 +100,7 @@ namespace TopSpeed.Server.Logging
             var fileMessageLine = $"[{levelTag}] {message}";
             lock (_lock)
             {
-                if (_writeToConsole)
+                if (toConsole && _writeToConsole)
                     _writeToConsole = ConsoleSink.WriteLine(consoleLine);
                 if (_writer != null)
                 {

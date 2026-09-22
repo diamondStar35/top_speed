@@ -71,7 +71,7 @@ namespace TopSpeed.Updater.Windows
                 log.Write("Update was not installed completely: " + options.Error);
                 Console.Error.WriteLine(options.Error);
             }
-            Processes.StartGame(options, log);
+            Processes.Restart(options, log);
             return options.Error.Length == 0 ? 0 : 1;
         }
 

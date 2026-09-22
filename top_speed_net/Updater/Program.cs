@@ -7,9 +7,10 @@ namespace TopSpeed.Updater
         private static int Main(string[] args)
         {
             Log? log = null;
+            Options? options = null;
             try
             {
-                var options = Arguments.Parse(args);
+                options = Arguments.Parse(args);
                 log = new Log(options);
                 if (options.Finalize)
                     return Windows.Handoff.Finalize(options, log);
@@ -24,12 +25,14 @@ namespace TopSpeed.Updater
                 if (Platform.IsLinux)
                     Processes.PrepareToStartGame(log);
                 Archive.Installer.Install(options, log);
-                Processes.StartGame(options, log);
+                Processes.Restart(options, log);
                 return 0;
             }
             catch (Exception error)
             {
                 log?.Write("Update failed: " + error);
+                if (options != null && log != null)
+                    Marker.Clear(options.TargetDir, log);
                 Console.Error.WriteLine(error.Message);
                 return 1;
             }

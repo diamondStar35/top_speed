@@ -8,7 +8,9 @@ namespace TopSpeed.Game
     {
         private void TryShowDeviceChoiceDialog()
         {
-            if (!IsMenuState(_state))
+            // UpdateLogo replaces the menu stack with the main menu. A choice
+            // opened before that transition would disappear but stay active.
+            if (_state == AppState.Logo || !IsMenuState(_state))
                 return;
             if (_textInputPromptActive || _inputMapping.IsActive || _shortcutMapping.IsActive)
                 return;

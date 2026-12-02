@@ -100,6 +100,9 @@ namespace TopSpeed.Core.Settings
         [DataMember(Name = "keyboardProgressiveRate")]
         public int? KeyboardProgressiveRate { get; set; }
 
+        [DataMember(Name = "controllerSelectionMode")]
+        public int? ControllerSelectionMode { get; set; }
+
         [DataMember(Name = "deviceMode")]
         public int? DeviceMode { get; set; }
 

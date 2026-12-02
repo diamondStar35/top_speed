@@ -48,6 +48,7 @@ namespace TopSpeed.Game
         void IMenuSettingsActions.OpenChangeLogFile() => OpenChangeLogFile();
         void IMenuSettingsActions.ShowLatestChanges() => StartLatestChangesFetch();
         void IMenuSettingsActions.SetDevice(InputDeviceMode mode) => SetDevice(mode);
+        void IMenuSettingsActions.SetControllerSelectionMode(ControllerSelectionMode mode) => SetControllerSelectionMode(mode);
         void IMenuSettingsActions.SetSpeechBackend(ulong? backendId) => SetSpeechBackend(backendId);
         void IMenuSettingsActions.SetScreenReaderInterrupt(bool enabled) => SetScreenReaderInterrupt(enabled);
         void IMenuSettingsActions.SetSpeechMode(SpeechOutputMode mode) => SetSpeechMode(mode);

@@ -155,14 +155,21 @@ namespace TopSpeed.Menu
             if (!ReferenceEquals(_activeDialog, dialog))
                 return;
 
+            Dismiss(dialog);
+            dialog.OnResult?.Invoke(result);
+        }
+
+        public void Dismiss(ChoiceDialog dialog)
+        {
+            if (!ReferenceEquals(_activeDialog, dialog))
+                return;
+
             _activeDialog = null;
             _menu.SetLetterNavigationReservation(null);
             _menu.SetForceNumberActivation(MenuId, false);
 
             if (IsChoiceMenu(_menu.CurrentId) && _menu.CanPop)
                 _menu.PopToPrevious();
-
-            dialog.OnResult?.Invoke(result);
         }
 
         private void ApplyLetterNavigationReservation(ChoiceDialog dialog)

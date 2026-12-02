@@ -26,6 +26,15 @@ namespace TopSpeed.Menu
                         DeviceLabel(_settings.DeviceMode)),
                     MenuAction.None,
                     nextMenuId: "options_controls_device"),
+                new RadioButton(LocalizationService.Mark("Controller selection"),
+                    new[]
+                    {
+                        LocalizationService.Mark("Manual"),
+                        LocalizationService.Mark("First available automatically")
+                    },
+                    () => (int)_settings.ControllerSelectionMode,
+                    value => _settingsActions.SetControllerSelectionMode((ControllerSelectionMode)value),
+                    hintProvider: HintAdjustProvider(LocalizationService.Mark("Choose manually when several controllers are connected, or automatically use the first available controller."))),
                 new CheckBox(LocalizationService.Mark("Force feedback"),
                     () => _settings.ForceFeedback,
                     value => _settingsActions.UpdateSetting(() => _settings.ForceFeedback = value),

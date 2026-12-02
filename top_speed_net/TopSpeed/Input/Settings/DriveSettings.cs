@@ -29,6 +29,7 @@ namespace TopSpeed.Input
         public KeyboardProgressiveRate KeyboardProgressiveRate { get; set; }
         public bool AndroidUseMotionSteering { get; set; }
         public InputDeviceMode DeviceMode { get; set; }
+        public ControllerSelectionMode ControllerSelectionMode { get; set; }
 
         public AutomaticInfoMode AutomaticInfo { get; set; }
         public CopilotMode Copilot { get; set; }
@@ -126,6 +127,7 @@ namespace TopSpeed.Input
             KeyboardProgressiveRate = KeyboardProgressiveRate.Off;
             AndroidUseMotionSteering = true;
             DeviceMode = InputDeviceMode.Keyboard;
+            ControllerSelectionMode = ControllerSelectionMode.Manual;
             AutomaticInfo = AutomaticInfoMode.On;
             Copilot = CopilotMode.All;
             CurveAnnouncement = CurveAnnouncementMode.SpeedDependent;

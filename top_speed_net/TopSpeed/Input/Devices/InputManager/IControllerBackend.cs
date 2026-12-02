@@ -15,6 +15,8 @@ namespace TopSpeed.Input
         bool TryGetDisplayProfile(out ControllerDisplayProfile profile);
 
         void SetEnabled(bool enabled);
+        void SetControllerSelectionMode(ControllerSelectionMode mode);
+        bool TryGetAutomaticControllerSelection(out string name);
         void Update();
         bool TryGetState(out State state);
         bool TryPollState(out State state);

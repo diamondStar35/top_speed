@@ -16,6 +16,7 @@ namespace TopSpeed.Core.Settings
 
             settings.KeyboardProgressiveRate = ReadEnum(input.KeyboardProgressiveRate, settings.KeyboardProgressiveRate, "input.keyboardProgressiveRate", issues);
             settings.DeviceMode = ReadEnum(input.DeviceMode, settings.DeviceMode, "input.deviceMode", issues);
+            settings.ControllerSelectionMode = ReadEnum(input.ControllerSelectionMode, settings.ControllerSelectionMode, "input.controllerSelectionMode", issues);
             if (input.AndroidUseMotionSteering.HasValue)
                 settings.AndroidUseMotionSteering = input.AndroidUseMotionSteering.Value;
 

@@ -16,6 +16,7 @@ namespace TopSpeed.Game
             _settings.RestoreDefaults();
             ApplyLanguage(_settings.Language, saveSettings: false, announceChange: false);
             _driveInput.SetDevice(_settings.DeviceMode);
+            SetControllerSelectionMode(_settings.ControllerSelectionMode);
             _input.SetDeviceMode(_settings.DeviceMode);
             _speech.ScreenReaderRateMs = _settings.ScreenReaderRateMs;
             _speech.OutputMode = _settings.SpeechMode;
@@ -43,6 +44,14 @@ namespace TopSpeed.Game
             _settings.DeviceMode = mode;
             _driveInput.SetDevice(mode);
             _input.SetDeviceMode(mode);
+            SaveSettings();
+        }
+
+        private void SetControllerSelectionMode(ControllerSelectionMode mode)
+        {
+            _settings.ControllerSelectionMode = mode;
+            DismissControllerChoiceDialog();
+            _input.SetControllerSelectionMode(mode);
             SaveSettings();
         }
 

@@ -151,6 +151,7 @@ namespace TopSpeed.Game
             _needsCalibration = _settings.UsageHints && _settings.ScreenReaderRateMs <= 0f;
             input.NoControllerDetected += HandleNoControllerDetected;
             input.ControllerBackendUnavailable += HandleControllerBackendUnavailable;
+            input.SetControllerSelectionMode(_settings.ControllerSelectionMode);
             input.SetDeviceMode(_settings.DeviceMode);
         }
 

@@ -1,13 +1,33 @@
 using System;
 using System.Collections.Generic;
 using TopSpeed.Localization;
+using TopSpeed.Menu;
 
 namespace TopSpeed.Game
 {
     internal sealed partial class Game
     {
+        private ChoiceDialog? _controllerChoiceDialog;
+
+        private void DismissControllerChoiceDialog()
+        {
+            if (_controllerChoiceDialog == null)
+                return;
+
+            _choices.Dismiss(_controllerChoiceDialog);
+            _controllerChoiceDialog = null;
+        }
+
         private void TryShowDeviceChoiceDialog()
         {
+            // UpdateLogo replaces the menu stack with the main menu. A choice
+            // opened before that transition would disappear but stay active.
+            if (_state == AppState.Logo)
+                return;
+            if (_controllerChoiceDialog != null && !_input.TryGetPendingControllerChoices(out _))
+                DismissControllerChoiceDialog();
+            if (_input.TryGetAutomaticControllerSelection(out var automaticName))
+                _speech.Speak(LocalizationService.Format(LocalizationService.Mark("Controller selected. {0}."), automaticName));
             if (!IsMenuState(_state))
                 return;
             if (_textInputPromptActive || _inputMapping.IsActive || _shortcutMapping.IsActive)
@@ -31,14 +51,13 @@ namespace TopSpeed.Game
                 guidByChoiceId[choiceId] = choice.InstanceGuid;
             }
 
-            ShowChoiceDialog(
+            _controllerChoiceDialog = new ChoiceDialog(
                 LocalizationService.Mark("Choose controller"),
                 LocalizationService.Mark("Multiple game controllers were detected. Select one controller to use."),
                 items,
-                cancelable: false,
-                cancelLabel: null,
                 onResult: result =>
                 {
+                    _controllerChoiceDialog = null;
                     if (result.IsCanceled)
                         return;
 
@@ -56,6 +75,7 @@ namespace TopSpeed.Game
 
                     _speech.Speak(LocalizationService.Mark("Unable to activate the selected controller."));
                 });
+            _choices.Show(_controllerChoiceDialog);
         }
     }
 }

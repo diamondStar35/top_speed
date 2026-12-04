@@ -140,6 +140,16 @@ internal static class InputHarness
 
         public bool IsAnyButtonHeld() => Enabled && AnyButtonHeld;
 
+        public void SetControllerSelectionMode(ControllerSelectionMode mode)
+        {
+        }
+
+        public bool TryGetAutomaticControllerSelection(out string name)
+        {
+            name = string.Empty;
+            return false;
+        }
+
         public bool TryGetPendingChoices(out IReadOnlyList<Choice> choices)
         {
             if (!Enabled || PendingChoices == null || PendingChoices.Count == 0)

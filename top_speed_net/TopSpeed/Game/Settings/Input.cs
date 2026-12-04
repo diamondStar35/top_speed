@@ -8,11 +8,9 @@ namespace TopSpeed.Game
     {
         private void HandleNoControllerDetected()
         {
-            SetDevice(InputDeviceMode.Keyboard);
-
             var dialog = new Dialog(
                 LocalizationService.Mark("No controllers found"),
-                LocalizationService.Mark("No controllers were found. The game has reverted to keyboard input."),
+                LocalizationService.Mark("No controllers were found. Keyboard input remains available."),
                 QuestionId.Ok,
                 items: null,
                 onResult: null,

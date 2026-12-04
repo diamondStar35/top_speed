@@ -18,6 +18,8 @@ namespace TopSpeed.Input.Backends.Sdl
         private Device? _device;
         private List<Choice>? _pendingChoices;
         private Guid _selectedInstanceGuid;
+        private ControllerSelectionMode _selectionMode;
+        private string? _automaticSelectionName;
         private bool _noControllerRaised;
         private bool _enabled;
         private bool _disposed;
@@ -64,6 +66,7 @@ namespace TopSpeed.Input.Backends.Sdl
                 {
                     _pendingChoices = null;
                     _selectedInstanceGuid = Guid.Empty;
+                    _automaticSelectionName = null;
                     _noControllerRaised = false;
                 }
 
@@ -87,7 +90,10 @@ namespace TopSpeed.Input.Backends.Sdl
 
             var device = _device;
             if (device != null && !device.Update())
+            {
                 ClearDevice();
+                RefreshFromSnapshot(notifyIfEmpty: false);
+            }
         }
 
         public bool TryGetState(out State state)
@@ -116,7 +122,10 @@ namespace TopSpeed.Input.Backends.Sdl
             if (device == null || !device.Update())
             {
                 if (device != null)
+                {
                     ClearDevice();
+                    RefreshFromSnapshot(notifyIfEmpty: false);
+                }
 
                 state = default;
                 return false;
@@ -129,6 +138,24 @@ namespace TopSpeed.Input.Backends.Sdl
         public bool IsAnyButtonHeld()
         {
             return TryPollState(out var state) && state.HasAnyButtonDown();
+        }
+
+        public void SetControllerSelectionMode(ControllerSelectionMode mode)
+        {
+            if (_disposed || _selectionMode == mode)
+                return;
+
+            _selectionMode = mode;
+            _automaticSelectionName = null;
+            if (_enabled)
+                RefreshFromSnapshot(notifyIfEmpty: false);
+        }
+
+        public bool TryGetAutomaticControllerSelection(out string name)
+        {
+            name = _automaticSelectionName ?? string.Empty;
+            _automaticSelectionName = null;
+            return name.Length > 0;
         }
 
         public bool TryGetPendingChoices(out IReadOnlyList<Choice> choices)
@@ -273,13 +300,14 @@ namespace TopSpeed.Input.Backends.Sdl
             if (_disposed || !_enabled)
                 return;
 
-            var discovered = ChoiceMap.Discover();
+            var discovered = ChoiceMap.Discover(sortByName: _selectionMode == ControllerSelectionMode.Manual);
             if (discovered.Count == 0)
             {
                 lock (_sync)
                 {
                     _pendingChoices = null;
                     _selectedInstanceGuid = Guid.Empty;
+                    _automaticSelectionName = null;
                 }
 
                 if (notifyIfEmpty && !_noControllerRaised)
@@ -299,8 +327,25 @@ namespace TopSpeed.Input.Backends.Sdl
                 return;
             }
 
-            if (TryAttachSelectedDevice(discovered))
+            if (_selectionMode == ControllerSelectionMode.Manual && TryAttachSelectedDevice(discovered))
             {
+                ClearPendingChoices();
+                return;
+            }
+
+            if (_selectionMode == ControllerSelectionMode.FirstAvailable)
+            {
+                for (var i = 0; i < discovered.Count; i++)
+                {
+                    if (!TryAttach(discovered[i]))
+                        continue;
+
+                    ClearPendingChoices();
+                    _automaticSelectionName = discovered[i].Choice.DisplayName;
+                    return;
+                }
+
+                ClearDevice();
                 ClearPendingChoices();
                 return;
             }

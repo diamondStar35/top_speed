@@ -4,15 +4,15 @@ Top Speed is an audio-only racing game written in C# (.NET 10). The repo hosts a
 
 ## Project Structure & Module Organization
 
-The .NET solution lives at [`top_speed_net/TopSpeed.sln`](top_speed_net/TopSpeed.sln). All paths below are relative to the repository root.
+The default desktop/server solution lives at [`top_speed_net/TopSpeed.sln`](top_speed_net/TopSpeed.sln). Android and iOS hosts are built directly from their projects. See [readme.md](readme.md) for the development commands and source map. All paths below are relative to the repository root.
 
-### Solution projects
+### Projects
 
 - `top_speed_net/TopSpeed/` — client game. Conditional `TargetFramework`: `net10.0-windows` on Windows, `net10.0` on Linux/macOS, `Library` for mobile host builds (`AndroidHostBuild=true` / `IOSHostBuild=true`).
-- `top_speed_net/TopSpeed.Server/` — dedicated server, `net10.0`. Publish profiles are selected via `-p:ServerPublishProfile=...` (see [Build, test & publish](#build-test--publish)).
+- `top_speed_net/TopSpeed.Server/` — dedicated server, `net10.0`. Ordinary Debug and Release builds are framework-dependent; deployment runtimes are selected via `-p:ServerPublishProfile=...` (see [Build, test & publish](#build-test--publish)).
 - `top_speed_net/TopSpeed.Shared/` — shared protocol, localization, vehicle/track data, physics, runtime helpers. Targets `netstandard2.0` so it can be referenced from every client/server/mobile target without conditional compilation.
 - `top_speed_net/TopSpeed.Tests/` — unified xUnit test project (`net10.0-windows`) covering shared, server, and client logic. Uses xUnit + FluentAssertions + FsCheck + Verify. Tests are part of the solution and must build clean.
-- `top_speed_net/TopSpeed.Android/` — Android host (`net10.0-android`). Builds via [`top_speed_net/scripts/build/android.sh`](top_speed_net/scripts/build/android.sh).
+- `top_speed_net/TopSpeed.Android/` — Android host (`net10.0-android`). Not in the default .sln; build its project directly or use [`top_speed_net/scripts/build/android.sh`](top_speed_net/scripts/build/android.sh).
 - `top_speed_net/TopSpeed.iOS/` — iOS host (`net10.0-ios`). Not in the .sln; built directly via `dotnet publish` or release CI.
 - `top_speed_net/TS.Audio/` — audio engine wrapper (mixer, buses, effects, DSP) on `net10.0`.
 - `top_speed_net/TS.Sdl/` — SDL bindings used by the client/test harness (`net10.0`).
@@ -35,16 +35,21 @@ Rule: room ownership stays in `Room`, race ownership stays in `Race`, packet emi
 
 ### Client multiplayer (`top_speed_net/TopSpeed/`)
 
-Multiplayer is split into state, dispatch, runtime, and UI reactions:
+Multiplayer lives under `Multiplayer/`, split into state, dispatch, runtime, transport, and UI reactions. File organization groups the feature together; existing namespaces and partial types are preserved:
 
-- `Game/Multiplayer/Dispatch/` — packet registration, decoding, and routing.
-- `Game/Multiplayer/Race/` — multiplayer race runtime and binding state.
-- `Core/Multiplayer/Coordinator/State/Rooms/` — authoritative room store and room drafts.
-- `Core/Multiplayer/Coordinator/RoomSync/Handlers/` — packet-to-store reducers.
-- `Core/Multiplayer/Coordinator/RoomUi/` — room UI/menu/speech reactions after store changes.
-- `Core/Multiplayer/Domain/Rooms/` and `Domain/Online/` — multiplayer domain models.
+- `Multiplayer/Application/Dispatch/` — packet registration, decoding, and routing.
+- `Multiplayer/Application/Race/` — multiplayer race runtime and binding state.
+- `Multiplayer/Racing/` — multiplayer driving sessions and runtime state.
+- `Multiplayer/Network/` — client transport and packet serialization (`Serialization/`).
+- `Multiplayer/Coordinator/State/Rooms/` — authoritative room store and room drafts.
+- `Multiplayer/Coordinator/RoomSync/Handlers/` — packet-to-store reducers.
+- `Multiplayer/Coordinator/RoomUi/` — room UI/menu/speech reactions after store changes.
+- `Multiplayer/Domain/Rooms/` and `Domain/Online/` — multiplayer domain models.
 
 Rule: packet handlers update store/runtime state first; menu/speech effects happen second. Do not mix room state mutation with UI side effects in the same method.
+
+Player-car definition and fields live under `Vehicles/Car/`; engine, torque, and transmission code
+live under `Vehicles/Powertrain/`; vehicle-loading integration lives under `Vehicles/Loading/`.
 
 ### Vehicle tire wear, weather, and reporting
 
@@ -52,7 +57,28 @@ Rule: packet handlers update store/runtime state first; menu/speech effects happ
 - Longitudinal tire wear input is normalized through `top_speed_net/TopSpeed.Shared/Physics/Tires/Wear/InputSignals.cs`; both player and bot physics must use this shared mapper so normal acceleration is not treated as tire slide.
 - Player-car integration lives in `top_speed_net/TopSpeed/Vehicles/Physics/TireWear.cs`; it consumes live weather from `Track.GetActiveWeatherProfile()` and models both tire and surface temperature.
 - Bot integration lives in `top_speed_net/TopSpeed.Shared/Bots/Physics/` (`BotPhysicsInput`, `BotPhysicsState`, `BotPhysicsConfig`, `BotPhysics.Step`) and must stay behaviorally aligned with player-car tire wear semantics.
-- Custom vehicle tire wear tuning is parsed from `[tire_model]` in `top_speed_net/TopSpeed/Vehicles/Parsing/` using explicit keys for wear/thermal behavior (for example `wear_slip_rate_per_s`, `temp_optimal_end_c`, `heat_cornering_c_per_s`, `exchange_wet_road_per_c_per_s`).
+
+### Automatic transmission
+
+- `AutomaticTransmissionLogic.Decide` compares gears using `AutomaticShiftRuntime.ComputeNetAccelForGear`, which **must** evaluate acceleration through `LongitudinalStep.Compute`, not `Calculator.DriveAccel`. The latter omits coupled driveline drag, so near a gear's ceiling it reports acceleration the car will not get, and the transmission concludes it has no reason to upshift.
+- Nothing may leave a car permanently in a gear that has stopped accelerating. The `PreferIntendedTopSpeedGearNearLimit` preference is gated on `currentGearExhausted` for exactly this reason: without it the taller gear is withheld until a speed only the taller gear can reach.
+- Manual driving does not use this path at all (`ClampSpeedAndTransmission` caps speed per gear via `GearSpeedLimiter` instead), so a defect here is invisible in manual play and shows up only for bots and automatic-transmission players. Validate changes against both.
+
+### Finishing and engine shutdown
+
+- A car that finishes must be heard winding down, never cut off. The sequence is the one `Car.Stop` runs: keep syncing the engine with `combustionEnabled: false` (which drops its minimum operational rpm to zero) so it dies on its own friction and inertia, then fade the loop with the shared shutdown fade. `ComputerPlayer` runs the same sequence for bots and networked cars - do not add a second, different stop path.
+- The server retires a finished bot into `BotRacePhase.Stopping` and keeps simulating it until it comes to rest, reporting `EngineRunning` and a falling engine frequency throughout. Freezing a finisher server-side drops it from racing note to silence in one snapshot for every listener.
+- Networked cars never advance an engine model (their pitch is server-authoritative), so a client-side shutdown must be seeded from the speed the car was doing *before* the snapshot that stopped it.
+
+### Bot driving
+
+- The bot driver is `BotDrivingPlanner.Step` in `top_speed_net/TopSpeed.Shared/Bots/Driving/`, split into `Speed/` (corner limits, braking profile, car following), `Lateral/` (line choice and traffic cost) and `Control/` (pedals, steering, safety). It is a pure, deterministic function: same state plus same input always yields the same output.
+- Both hosts must feed it identically — offline via `TopSpeed/Vehicles/Computer/Ai.cs`, online via `TopSpeed.Server/Network/Services/Race/Bots/Drive.cs` — using `BotRoadSampling` for the lookahead ladder. Refresh sample 0 every tick (the steering loop reads the corridor from it) and the rest at `BotRoadSampling.RefreshIntervalSeconds`.
+- Corner and braking limits are derived from the shared physics (`Calculator.DriveAccel`, `Calculator.BrakeDecelKph`, the tire model's lateral envelope), never tabulated. The constants in `Driving/Speed/Corner.cs` mirror `Physics/Tires/{Yaw,Step}.cs` and must be updated together with them.
+- Bots never aim at another car. There is no ramming or blocking behaviour; difficulty changes grip/brake confidence, reaction lag, headway and line quality, not recklessness.
+- Hosts must call `BotDrivingPlanner.NotifyContact` when a bot is bumped, so it settles instead of collecting the next car.
+- Driving changes must be validated with the closed-loop harness `TopSpeed.Tests/Harness/Shared/Bots/BotRaceHarness.cs` (collisions, off-road events, brake duty cycle, stranded bots), not only single-step assertions.
+- Custom vehicle tire wear tuning is parsed from `[tire_model]` in `top_speed_net/TopSpeed.Shared/Vehicles/Parsing/` and consumed by `TopSpeed/Vehicles/Loading/`, using explicit keys for wear/thermal behavior (for example `wear_slip_rate_per_s`, `temp_optimal_end_c`, `heat_cornering_c_per_s`, `exchange_wet_road_per_c_per_s`).
 - In-race tire state speech is bound through `DriveIntent.ReportTireState` and handled in `Drive/Session/Systems/CoreRequests.cs`; default keyboard binding is `V` and must not alter `GearDown` behavior.
 
 ### Menu, dialog, and localization
@@ -89,6 +115,7 @@ dotnet test    top_speed_net/TopSpeed.Tests/TopSpeed.Tests.csproj -c Debug --no-
 ```
 
 Notes:
+- The default solution contains the desktop client, server, shared libraries, updater, and tests. Mobile hosts and the upstream Steam Audio native NuGet packaging project are opt-in. The solution exposes Debug and Release with Any CPU; runtime-specific release artifacts are selected by publish arguments.
 - The test project targets `net10.0-windows` and therefore only runs on Windows. The release CI's Windows job (`top_speed_net/scripts/build/windows.ps1`) runs `dotnet test ... --framework net10.0-windows` as part of the build gate.
 - `top_speed_net/Directory.Build.props` excludes `obj/**` from default item discovery; do not assume it appears in glob results.
 - `top_speed_net/NuGet.Config` clears Visual Studio fallback package folders. Use the standard NuGet feed; do not check in package binaries.

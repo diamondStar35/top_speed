@@ -10,6 +10,7 @@ namespace TopSpeed.Runtime
         IntPtr NativeHandle { get; }
 
         void Run();
+        bool ConsumeUserCloseRequest() => false;
         void RequestClose();
     }
 }

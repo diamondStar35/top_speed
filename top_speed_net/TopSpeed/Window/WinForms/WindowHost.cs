@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Windows.Forms;
 using TopSpeed.Runtime;
 
@@ -7,6 +8,8 @@ namespace TopSpeed.Windowing.WinForms
     internal sealed class WindowHost : IWindowHost, ITextInputService
     {
         private readonly GameWindow _window;
+        private int _userClosePending;
+        private bool _closeApproved;
 
         public event Action? Loaded;
         public event Action? Closed;
@@ -17,6 +20,7 @@ namespace TopSpeed.Windowing.WinForms
         {
             _window = new GameWindow();
             _window.Load += OnLoaded;
+            _window.FormClosing += OnClosing;
             _window.FormClosed += OnClosed;
         }
 
@@ -35,12 +39,29 @@ namespace TopSpeed.Windowing.WinForms
                 _window.BeginInvoke((Action)(() =>
                 {
                     if (!_window.IsDisposed)
-                        _window.Close();
+                        CloseApprovedWindow();
                 }));
                 return;
             }
 
+            CloseApprovedWindow();
+        }
+
+        public bool ConsumeUserCloseRequest() => Interlocked.Exchange(ref _userClosePending, 0) != 0;
+
+        private void CloseApprovedWindow()
+        {
+            _closeApproved = true;
             _window.Close();
+        }
+
+        private void OnClosing(object? sender, FormClosingEventArgs e)
+        {
+            if (_closeApproved || e.CloseReason != CloseReason.UserClosing)
+                return;
+
+            e.Cancel = true;
+            Interlocked.Exchange(ref _userClosePending, 1);
         }
 
         public void ShowTextInput(string? initialText)
@@ -61,6 +82,7 @@ namespace TopSpeed.Windowing.WinForms
         public void Dispose()
         {
             _window.Load -= OnLoaded;
+            _window.FormClosing -= OnClosing;
             _window.FormClosed -= OnClosed;
             _window.Dispose();
         }

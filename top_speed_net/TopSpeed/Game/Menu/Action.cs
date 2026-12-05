@@ -22,10 +22,17 @@ namespace TopSpeed.Game
             }
         }
 
+        private bool _exitQuestionActive;
+        private bool _exitApproved;
+
         private void RequestExit()
         {
+            if (_exitApproved || _exitQuestionActive)
+                return;
+
             if (!_settings.ConfirmExit)
             {
+                _exitApproved = true;
                 ExitRequested?.Invoke();
                 return;
             }
@@ -33,14 +40,24 @@ namespace TopSpeed.Game
             if (_multiplayerCoordinator.Questions.IsQuestionMenu(_menu.CurrentId))
                 return;
 
+            _exitQuestionActive = true;
+            if (_textInputPromptActive)
+                _input.Resume();
+
             _multiplayerCoordinator.Questions.Show(new Question(
                 LocalizationService.Mark("Exit game?"),
                 LocalizationService.Mark("Are you sure you want to exit the game?"),
                 QuestionId.No,
                 resultId =>
                 {
+                    _exitQuestionActive = false;
+                    if (_textInputPromptActive)
+                        _input.Suspend();
                     if (resultId == QuestionId.Yes)
+                    {
+                        _exitApproved = true;
                         ExitRequested?.Invoke();
+                    }
                 },
                 new QuestionButton(QuestionId.Yes, LocalizationService.Mark("Yes")),
                 new QuestionButton(QuestionId.No, LocalizationService.Mark("No"), flags: QuestionButtonFlags.Default)));

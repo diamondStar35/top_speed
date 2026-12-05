@@ -5,6 +5,16 @@ namespace TopSpeed.Game
         public void Update(float deltaSeconds)
         {
             _input.Update();
+            if (_window.ConsumeUserCloseRequest())
+                RequestExit();
+            if (_exitApproved)
+                return;
+            if (_exitQuestionActive)
+            {
+                UpdateMultiplayerMenuTouchControls();
+                _menu.Update(_input);
+                return;
+            }
             UpdateDriveTouchControls(deltaSeconds);
             UpdateMultiplayerMenuTouchControls();
             _driveInput.Run(_input.CaptureDriveInputFrame(), deltaSeconds);

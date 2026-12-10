@@ -10,6 +10,7 @@ namespace TopSpeed.Updater.Windows
         public static void Start(Options options, Log log)
         {
             RequireExecutable(options.TargetDir);
+            WorkerFiles.RemoveLeftovers(options.TargetDir, log);
             var directory = WorkerFiles.Create(options.TargetDir);
             try
             {

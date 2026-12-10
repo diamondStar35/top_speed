@@ -7,6 +7,7 @@ namespace TopSpeed.Updater.Archive
     {
         public static void Install(Options options, Log log)
         {
+            Staging.RemoveLeftovers(options.TargetDir, log);
             using (var payload = new Payload(options, log))
             {
                 // Fully decompress and validate the package before changing any installed file.

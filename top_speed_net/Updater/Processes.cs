@@ -49,6 +49,31 @@ namespace TopSpeed.Updater
             }
         }
 
+        /// <summary>
+        /// The Linux updater is a single file that reads its assemblies out of itself as they are
+        /// needed, so it cannot load any more once it has been replaced. Starting something harmless
+        /// the way the game is started loads everything that takes while it still can.
+        /// </summary>
+        public static void PrepareToStartGame(Log log)
+        {
+            try
+            {
+                using (var process = Process.Start(new ProcessStartInfo
+                {
+                    FileName = "/bin/sh",
+                    Arguments = "-c :",
+                    UseShellExecute = true
+                }))
+                {
+                    process?.WaitForExit(5_000);
+                }
+            }
+            catch (Exception error)
+            {
+                log.Write("Could not prepare to restart the application: " + error.Message);
+            }
+        }
+
         public static void StartGame(Options options, Log log)
         {
             var executable = Platform.ResolveExecutable(options.TargetDir, options.GameName);

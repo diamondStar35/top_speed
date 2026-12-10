@@ -250,6 +250,16 @@ public sealed class UpdaterInstallationBehaviorTests : IDisposable
         File.Exists(Path.Combine(running, Platform.UpdaterName + ".exe")).Should().BeTrue();
     }
 
+    [Fact]
+    public void Install_ReplacesTheAssemblyHoldingTheVersionLast()
+    {
+        var sound = Path.Combine("Sounds", "start.ogg");
+        var music = Path.Combine("Sounds", "music.ogg");
+
+        Installer.Order(new[] { "TestGame.exe", "TestGame.dll", sound, "TestGame.Shared.dll", music }, "TestGame")
+            .Should().Equal(sound, music, "TestGame.exe", "TestGame.Shared.dll", "TestGame.dll");
+    }
+
     private void Install() => Installer.Install(_options, new Log(_options));
 
     private void AddPackage()

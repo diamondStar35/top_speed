@@ -54,6 +54,11 @@ namespace TopSpeed.Updater
             var executable = Platform.ResolveExecutable(options.TargetDir, options.GameName);
             if (!File.Exists(executable))
                 throw new FileNotFoundException("The updated executable was not found.", executable);
+            if (Platform.IsMac && Mac.Bundle.TryOpen(executable, log))
+            {
+                log.Write("Application restarted.");
+                return;
+            }
             using (var process = Process.Start(new ProcessStartInfo
             {
                 FileName = executable,

@@ -47,5 +47,17 @@ namespace TopSpeed.Updater.Windows
             // No recursive deletion: anything this worker did not create must be left alone.
             Directory.Delete(directory);
         }
+
+        public static void RemoveLeftovers(string target, Log log)
+        {
+            foreach (var directory in Directory.GetDirectories(target, DirectoryPrefix + "*"))
+            {
+                // A worker that is still running keeps its executable, which is deleted first.
+                try { Delete(target, directory); }
+                catch (IOException error) { log.Write("Worker cleanup: " + error.Message); }
+                catch (UnauthorizedAccessException error) { log.Write("Worker cleanup: " + error.Message); }
+                catch (InvalidOperationException error) { log.Write("Worker cleanup: " + error.Message); }
+            }
+        }
     }
 }

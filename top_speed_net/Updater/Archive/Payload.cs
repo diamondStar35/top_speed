@@ -10,40 +10,52 @@ namespace TopSpeed.Updater.Archive
         private readonly string _target;
         private readonly Log _log;
         private readonly List<string> _files = new List<string>();
-        public string Root { get; }
+        private Staging? _staging;
+        public string Root => _staging?.Root ?? throw new InvalidOperationException("The update has not been extracted.");
         public IReadOnlyList<string> Files => _files;
 
         public Payload(Options options, Log log)
         {
             _target = Path.GetFullPath(options.TargetDir);
             _log = log;
-            Root = Paths.Within(_target, ".topspeed-update-" + Guid.NewGuid().ToString("N"));
         }
 
         public void Extract(Options options)
         {
             using (var archive = ZipFile.OpenRead(options.ZipPath))
             {
-                var prefix = Paths.BundlePrefix(options, archive);
-                foreach (var entry in archive.Entries)
+                var entries = SelectEntries(options, archive);
+                _staging = new Staging(_target, _files, _log);
+                for (var i = 0; i < entries.Count; i++)
                 {
-                    var relative = Paths.Relative(entry.FullName, prefix);
-                    if (relative.Length == 0)
-                        continue;
-                    // Validate directory entries too, before deciding whether to extract them.
-                    var staged = Paths.Within(Root, relative);
-                    Paths.Within(_target, relative);
-                    if (entry.FullName.EndsWith("/", StringComparison.Ordinal)
-                        || entry.FullName.EndsWith("\\", StringComparison.Ordinal)
-                        || Paths.Skip(options.SkipName, relative))
-                        continue;
+                    var staged = Paths.Within(Root, _files[i]);
                     Directory.CreateDirectory(Path.GetDirectoryName(staged)!);
-                    entry.ExtractToFile(staged, overwrite: false);
-                    _files.Add(relative);
+                    entries[i].ExtractToFile(staged, overwrite: false);
                 }
             }
             RequireExecutable(options.GameName);
             RequireExecutable(Platform.UpdaterName);
+        }
+
+        private List<ZipArchiveEntry> SelectEntries(Options options, ZipArchive archive)
+        {
+            var entries = new List<ZipArchiveEntry>();
+            var prefix = Paths.BundlePrefix(options, archive);
+            foreach (var entry in archive.Entries)
+            {
+                var relative = Paths.Relative(entry.FullName, prefix);
+                if (relative.Length == 0)
+                    continue;
+                // Validate directory entries too, before deciding whether to extract them.
+                Paths.Within(_target, relative);
+                if (entry.FullName.EndsWith("/", StringComparison.Ordinal)
+                    || entry.FullName.EndsWith("\\", StringComparison.Ordinal)
+                    || Paths.Skip(options.SkipName, relative))
+                    continue;
+                entries.Add(entry);
+                _files.Add(relative);
+            }
+            return entries;
         }
 
         private void RequireExecutable(string stem)
@@ -58,19 +70,6 @@ namespace TopSpeed.Updater.Archive
             }
         }
 
-        public void Dispose()
-        {
-            // Only this instance's private directory is owned; never scan installed user content.
-            var root = Paths.Within(_target, Path.GetFileName(Root));
-            if (!string.Equals(root, Root, Platform.PathComparison))
-                throw new InvalidOperationException("Invalid updater staging directory.");
-            try
-            {
-                if (Directory.Exists(root))
-                    Directory.Delete(root, recursive: true);
-            }
-            catch (IOException error) { _log.Write("Could not remove staging directory: " + error.Message); }
-            catch (UnauthorizedAccessException error) { _log.Write("Could not remove staging directory: " + error.Message); }
-        }
+        public void Dispose() => _staging?.Dispose();
     }
 }

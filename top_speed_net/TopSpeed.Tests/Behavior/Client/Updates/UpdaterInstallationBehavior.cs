@@ -151,7 +151,135 @@ public sealed class UpdaterInstallationBehaviorTests : IDisposable
         File.ReadAllText(draft).Should().Be("preserve me");
     }
 
+    [Fact]
+    public void Install_RemovesWhatAnInterruptedUpdateLeftBehind()
+    {
+        var leftover = AddLeftover("TestGame.exe", "Sounds/engine/start.ogg", "never-unpacked/file.dat");
+        File.Delete(Path.Combine(leftover, "never-unpacked", "file.dat"));
+        Directory.Delete(Path.Combine(leftover, "never-unpacked"));
+        AddPackage();
+
+        Install();
+
+        Directory.Exists(leftover).Should().BeFalse();
+        File.ReadAllBytes(Path.Combine(_options.TargetDir, Platform.Executable(_options.GameName))).Should().Equal(NewExecutable);
+    }
+
+    [Fact]
+    public void Install_KeepsWhatSomeoneElsePutInALeftoverDirectory()
+    {
+        var leftover = AddLeftover("TestGame.exe", "Sounds/start.ogg", "Tracks/one.trk");
+        var notes = Path.Combine(leftover, "notes.txt");
+        var sound = Path.Combine(leftover, "Sounds", "custom.ogg");
+        File.WriteAllText(notes, "preserve me");
+        File.WriteAllText(sound, "preserve me too");
+        AddPackage();
+
+        Install();
+
+        Directory.GetFiles(leftover, "*", SearchOption.AllDirectories).Should().BeEquivalentTo(new[] { notes, sound });
+        Directory.Exists(Path.Combine(leftover, "Tracks")).Should().BeFalse();
+    }
+
+    [Fact]
+    public void Install_LeavesADirectoryWithoutAManifestAlone()
+    {
+        var leftover = AddLeftover("TestGame.exe");
+        File.Delete(Path.Combine(leftover, Staging.ManifestName));
+        AddPackage();
+
+        Install();
+
+        File.Exists(Path.Combine(leftover, "TestGame.exe")).Should().BeTrue();
+    }
+
+    [Fact]
+    public void Install_IgnoresAManifestThatNamesFilesElsewhere()
+    {
+        var installed = Path.Combine(_options.TargetDir, "custom.car");
+        File.WriteAllText(installed, "custom vehicle");
+        var leftover = AddLeftover("TestGame.exe");
+        File.AppendAllText(Path.Combine(leftover, Staging.ManifestName), "../custom.car");
+        AddPackage();
+
+        Install();
+
+        File.ReadAllText(installed).Should().Be("custom vehicle");
+        File.Exists(Path.Combine(leftover, "TestGame.exe")).Should().BeTrue();
+    }
+
+    [Fact]
+    public void Install_KeepsTheManifestUntilEveryListedFileIsGone()
+    {
+        var leftover = AddLeftover("TestGame.exe", "held.dat");
+        AddPackage();
+
+        using (new FileStream(Path.Combine(leftover, "held.dat"), FileMode.Open, FileAccess.Read, FileShare.None))
+            Install();
+
+        File.Exists(Path.Combine(leftover, "TestGame.exe")).Should().BeFalse();
+        File.Exists(Path.Combine(leftover, "held.dat")).Should().BeTrue();
+        Staging.RemoveLeftovers(_options.TargetDir, new Log(_options));
+        Directory.Exists(leftover).Should().BeFalse();
+    }
+
+    [Fact]
+    public void LeftoverCleanup_DoesNotTouchAnUpdateInProgress()
+    {
+        using var staging = new Staging(_options.TargetDir, new[] { "TestGame.exe" }, new Log(_options));
+        var staged = Path.Combine(staging.Root, "TestGame.exe");
+        File.WriteAllBytes(staged, NewExecutable);
+
+        Staging.RemoveLeftovers(_options.TargetDir, new Log(_options));
+
+        File.Exists(staged).Should().BeTrue();
+    }
+
+    [Fact]
+    public void WorkerCleanup_RemovesAnAbandonedWorkerButNotARunningOne()
+    {
+        var abandoned = WorkerFiles.Create(_options.TargetDir);
+        var running = WorkerFiles.Create(_options.TargetDir);
+        WorkerFiles.Copy(_options.TargetDir, abandoned);
+        WorkerFiles.Copy(_options.TargetDir, running);
+
+        using (new FileStream(Path.Combine(running, Platform.UpdaterName + ".exe"), FileMode.Open, FileAccess.Read, FileShare.Read))
+            WorkerFiles.RemoveLeftovers(_options.TargetDir, new Log(_options));
+
+        Directory.Exists(abandoned).Should().BeFalse();
+        File.Exists(Path.Combine(running, Platform.UpdaterName + ".exe")).Should().BeTrue();
+    }
+
+    [Fact]
+    public void Install_ReplacesTheAssemblyHoldingTheVersionLast()
+    {
+        var sound = Path.Combine("Sounds", "start.ogg");
+        var music = Path.Combine("Sounds", "music.ogg");
+
+        Installer.Order(new[] { "TestGame.exe", "TestGame.dll", sound, "TestGame.Shared.dll", music }, "TestGame")
+            .Should().Equal(sound, music, "TestGame.exe", "TestGame.Shared.dll", "TestGame.dll");
+    }
+
     private void Install() => Installer.Install(_options, new Log(_options));
+
+    private void AddPackage()
+    {
+        using var archive = ZipFile.Open(_options.ZipPath, ZipArchiveMode.Create);
+        AddExecutables(archive);
+    }
+
+    private string AddLeftover(params string[] files)
+    {
+        var directory = Path.Combine(_options.TargetDir, Staging.DirectoryPrefix + Guid.NewGuid().ToString("N"));
+        foreach (var file in files)
+        {
+            var path = Path.Combine(directory, file);
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            File.WriteAllText(path, "left behind");
+        }
+        File.WriteAllLines(Path.Combine(directory, Staging.ManifestName), files);
+        return directory;
+    }
 
     private void AssertOriginalGame()
     {

@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: top_speed\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 23:28+0200\n"
-"PO-Revision-Date: 2026-11-19 04:22\n"
+"POT-Creation-Date: 2026-12-04 23:07+0300\n"
+"PO-Revision-Date: 2026-12-14 10:33\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
 "Language: zh_CN\n"
@@ -518,6 +518,10 @@ msgstr "选择如何继续当前游戏。"
 msgid "Choose how to start this race."
 msgstr "选择本场比赛的开始方式。"
 
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid "Choose manually when several controllers are connected, or automatically use the first available controller."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Input/Mapping/Handler/Keyboard.cs
 msgid "Choose modifier key"
 msgstr "选择修饰键"
@@ -771,6 +775,10 @@ msgstr "已选择控制器。"
 #, csharp-format
 msgid "Controller selected. {0}."
 msgstr "已选择控制器。{0}。"
+
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid "Controller selection"
+msgstr ""
 
 #: top_speed_net/TopSpeed/Input/Backends/Sdl/Discovery/Display.cs
 #, csharp-format
@@ -1450,6 +1458,10 @@ msgstr "最终成绩已准备好。"
 msgid "Finland"
 msgstr "芬兰"
 
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid "First available automatically"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Lifecycle/Shortcuts.cs
 msgid "First history item"
 msgstr "历史记录第一项"
@@ -2117,6 +2129,7 @@ msgid "Manage saved servers"
 msgstr "管理已保存的服务器"
 
 #: top_speed_net/TopSpeed/Menu/Build/Drive/Transmission.cs
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
 msgid "Manual"
 msgstr "手动"
 
@@ -2390,8 +2403,8 @@ msgid "No controllers found"
 msgstr "未找到控制器"
 
 #: top_speed_net/TopSpeed/Game/Settings/Input.cs
-msgid "No controllers were found. The game has reverted to keyboard input."
-msgstr "未找到控制器。游戏已恢复为键盘输入。"
+msgid "No controllers were found. Keyboard input remains available."
+msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Build/Drive/Tracks.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/TrackPackages/Catalog.cs

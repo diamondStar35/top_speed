@@ -116,6 +116,16 @@ namespace TopSpeed.Input
                 ControllerBackendUnavailable?.Invoke(message);
         }
 
+        public void SetControllerSelectionMode(ControllerSelectionMode mode)
+        {
+            _controllerBackend.SetControllerSelectionMode(mode);
+        }
+
+        public bool TryGetAutomaticControllerSelection(out string name)
+        {
+            return _controllerBackend.TryGetAutomaticControllerSelection(out name);
+        }
+
         public bool TryGetPendingControllerChoices(out IReadOnlyList<Choice> choices)
         {
             return _controllerBackend.TryGetPendingChoices(out choices);

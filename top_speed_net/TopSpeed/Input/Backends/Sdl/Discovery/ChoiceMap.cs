@@ -7,7 +7,7 @@ namespace TopSpeed.Input.Backends.Sdl
 {
     internal static class ChoiceMap
     {
-        public static List<DiscoveredDevice> Discover()
+        public static List<DiscoveredDevice> Discover(bool sortByName = true)
         {
             var ids = Joystick.GetIds();
             var discovered = new List<DiscoveredDevice>(ids.Length);
@@ -25,8 +25,9 @@ namespace TopSpeed.Input.Backends.Sdl
                 discovered.Add(new DiscoveredDevice(instanceId, isGamepad, metadata, choice));
             }
 
-            discovered.Sort((left, right) =>
-                string.Compare(left.Choice.DisplayName, right.Choice.DisplayName, StringComparison.CurrentCultureIgnoreCase));
+            if (sortByName)
+                discovered.Sort((left, right) =>
+                    string.Compare(left.Choice.DisplayName, right.Choice.DisplayName, StringComparison.CurrentCultureIgnoreCase));
             return discovered;
         }
 

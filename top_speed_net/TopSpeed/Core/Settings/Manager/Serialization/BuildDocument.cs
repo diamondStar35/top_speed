@@ -40,6 +40,7 @@ namespace TopSpeed.Core.Settings
                     ForceFeedback = settings.ForceFeedback,
                     KeyboardProgressiveRate = (int)settings.KeyboardProgressiveRate,
                     DeviceMode = (int)settings.DeviceMode,
+                    ControllerSelectionMode = (int)settings.ControllerSelectionMode,
                     AndroidUseMotionSteering = settings.AndroidUseMotionSteering,
                     Keyboard = new SettingsKeyboardDocument
                     {

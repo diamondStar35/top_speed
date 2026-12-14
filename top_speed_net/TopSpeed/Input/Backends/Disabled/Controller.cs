@@ -52,6 +52,16 @@ namespace TopSpeed.Input.Backends.Disabled
 
         public bool IsAnyButtonHeld() => false;
 
+        public void SetControllerSelectionMode(ControllerSelectionMode mode)
+        {
+        }
+
+        public bool TryGetAutomaticControllerSelection(out string name)
+        {
+            name = string.Empty;
+            return false;
+        }
+
         public bool TryGetPendingChoices(out IReadOnlyList<Choice> choices)
         {
             choices = Array.Empty<Choice>();

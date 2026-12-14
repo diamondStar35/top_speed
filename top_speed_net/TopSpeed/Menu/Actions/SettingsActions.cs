@@ -23,6 +23,7 @@ namespace TopSpeed.Menu
         void OpenChangeLogFile();
         void ShowLatestChanges();
         void SetDevice(InputDeviceMode mode);
+        void SetControllerSelectionMode(ControllerSelectionMode mode);
         void SetSpeechBackend(ulong? backendId);
         void SetScreenReaderInterrupt(bool enabled);
         void SetSpeechMode(SpeechOutputMode mode);

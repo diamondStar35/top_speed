@@ -31,6 +31,8 @@ namespace TopSpeed.Input
         bool TryGetControllerState(out State state);
         DriveInputFrame CaptureDriveInputFrame();
         void SetDeviceMode(InputDeviceMode mode);
+        void SetControllerSelectionMode(ControllerSelectionMode mode);
+        bool TryGetAutomaticControllerSelection(out string name);
         bool TryGetPendingControllerChoices(out IReadOnlyList<Choice> choices);
         bool TrySelectController(Guid instanceGuid);
         bool IsAnyInputHeld();

@@ -95,7 +95,7 @@ namespace TopSpeed.Input.Backends.Sdl
             _joystick.Dispose();
         }
 
-        private static State BuildGamepadState(Gamepad gamepad)
+        private State BuildGamepadState(Gamepad gamepad)
         {
             var state = new State
             {
@@ -116,7 +116,9 @@ namespace TopSpeed.Input.Backends.Sdl
                 B9 = gamepad.GetButton(GamepadButton.LeftStick),
                 B10 = gamepad.GetButton(GamepadButton.RightStick),
                 B11 = gamepad.GetButton(GamepadButton.Guide),
-                B12 = gamepad.GetButton(GamepadButton.Misc1),
+                B12 = gamepad.GetButton(_displayProfile.GamepadFamily == ControllerGamepadFamily.PlayStation
+                    ? GamepadButton.Touchpad
+                    : GamepadButton.Misc1),
                 B13 = gamepad.GetButton(GamepadButton.LeftPaddle1),
                 B14 = gamepad.GetButton(GamepadButton.RightPaddle1),
                 B15 = gamepad.GetButton(GamepadButton.LeftPaddle2),

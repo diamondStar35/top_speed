@@ -12,6 +12,7 @@ namespace TopSpeed.Updater
         public static bool IsWindows => RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
         public static bool IsMac => RuntimeInformation.IsOSPlatform(OSPlatform.OSX);
         public static StringComparison PathComparison => IsWindows ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        public static bool IsLinux => RuntimeInformation.IsOSPlatform(OSPlatform.Linux);
         public static string Executable(string stem) => IsWindows ? stem + ".exe" : stem;
 
         public static string CurrentExecutable()

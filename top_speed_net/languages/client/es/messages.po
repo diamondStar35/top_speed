@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: top_speed\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 23:28+0200\n"
-"PO-Revision-Date: 2026-11-19 04:22\n"
+"POT-Creation-Date: 2026-12-04 23:07+0300\n"
+"PO-Revision-Date: 2026-12-14 10:33\n"
 "Last-Translator: \n"
 "Language-Team: Spanish\n"
 "Language: es_ES\n"
@@ -518,6 +518,10 @@ msgstr ""
 msgid "Choose how to start this race."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid "Choose manually when several controllers are connected, or automatically use the first available controller."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Input/Mapping/Handler/Keyboard.cs
 msgid "Choose modifier key"
 msgstr ""
@@ -771,6 +775,10 @@ msgstr "Controlador seleccionado."
 #, csharp-format
 msgid "Controller selected. {0}."
 msgstr "Controlador seleccionado. {0}."
+
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid "Controller selection"
+msgstr ""
 
 #: top_speed_net/TopSpeed/Input/Backends/Sdl/Discovery/Display.cs
 #, csharp-format
@@ -1450,6 +1458,10 @@ msgstr "Los resultados finales están listos."
 msgid "Finland"
 msgstr "Finlandia"
 
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid "First available automatically"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Lifecycle/Shortcuts.cs
 msgid "First history item"
 msgstr ""
@@ -2117,6 +2129,7 @@ msgid "Manage saved servers"
 msgstr "Administrar servidores guardados"
 
 #: top_speed_net/TopSpeed/Menu/Build/Drive/Transmission.cs
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
 msgid "Manual"
 msgstr "Manual"
 
@@ -2390,7 +2403,7 @@ msgid "No controllers found"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Settings/Input.cs
-msgid "No controllers were found. The game has reverted to keyboard input."
+msgid "No controllers were found. Keyboard input remains available."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Build/Drive/Tracks.cs

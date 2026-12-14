@@ -69,7 +69,10 @@ def verify(updater, sandbox, case, old_game, new_game):
         prefix = "TestGame.app/Contents/MacOS/" if case == "bundle" else ""
         with zipfile.ZipFile(package, "w") as archive:
             for source in payload:
-                data = source.read_bytes() + (b"\0" if windows and source == updater else b"")
+                data = source.read_bytes()
+                if source == updater:
+                    # Every release has a different updater. Unix does not run this one, so it need not work.
+                    data = data + b"\0" if windows else b"a different updater"
                 if case == "invalid-updater" and source == updater:
                     data = b"MZ invalid executable"
                 add(archive, prefix + source.name, data, stat.S_IMODE(source.stat().st_mode))

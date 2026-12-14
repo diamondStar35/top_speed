@@ -21,6 +21,8 @@ namespace TopSpeed.Updater
                 if (Platform.IsWindows)
                     return Windows.Handoff.RunWorker(options, log);
                 Processes.Wait(options.ProcessId);
+                if (Platform.IsLinux)
+                    Processes.PrepareToStartGame(log);
                 Archive.Installer.Install(options, log);
                 Processes.StartGame(options, log);
                 return 0;

@@ -271,11 +271,21 @@ that window over to the update rather than exiting, so the updater's own output 
 and when it finishes the new server starts in the same place. You keep the console throughout,
 and it works the same way however many times the server updates.
 
-On **Windows** the updated server opens in a **new console window** and your original one
-returns to its prompt. Windows has no way for a program to hand its console to a successor, and
-a second program sharing one would compete with the shell for your keystrokes with nothing to
-decide between them. If you would rather not have windows come and go, install the server as a
-service, which is the better answer on every platform.
+On **Windows** the update also comes back in the window you were using, when you started the
+server from File Explorer. The server can't wait in that window itself, because Windows locks
+the files it is running from and the updater has to replace them. So before it closes, it hands
+the window to a small Windows PowerShell script and says the server will start again there.
+The script waits for the server to close and the update to finish, then starts the server
+again in the same window. If the update failed, it starts the version that is still there, so
+the server comes back either way. If the server then stops with an error, the window says so
+and waits for you to press Enter before closing.
+
+If you started the server by typing its name at a Command Prompt or PowerShell prompt, the
+prompt comes back as soon as the server closes, and a script sharing that window would compete
+with the prompt for your keystrokes. So there the updated server opens in a **new console
+window** instead, and your original one returns to its prompt. If you would rather not have
+windows come and go, install the server as a service, which is the better answer on every
+platform.
 
 ### When the server is a service
 
@@ -294,9 +304,16 @@ itself when the server is back, so you see the new server's banner in the window
 `update` in. It becomes the updated program in the process, so nothing in that window is
 left running old code.
 
-On **Windows** the window says the server is updating and closes. It cannot wait: the files
-the updater has to replace are the very ones the window is running from, and Windows keeps
-them locked for as long as it exists. Run the program again once the update is done and you
+On **Windows** the program in the window cannot wait itself: the files the updater has to
+replace are the very ones it is running from, and Windows keeps them locked for as long as it
+runs. So it hands the window to a small Windows PowerShell script and leaves. The window says
+the server is updating, goes quiet for a few seconds, and then attaches again by itself, the
+same as on Linux and macOS. If it cannot attach, it says why and waits for you to press Enter
+before closing.
+
+That only happens when you started the program from File Explorer. If you started it by typing its name at a Command Prompt or PowerShell prompt,
+the prompt comes back as soon as the program leaves, so the window just says the server is
+updating and returns you to the prompt. Run the program again once the update is done and you
 attach to the updated server.
 
 ### If you run the program during an update
@@ -307,8 +324,8 @@ take the folder the updater is still writing into.
 
 What it suggests depends on what is being updated. After a service update you are told to run
 it again in a moment to attach. After an update to a server you started yourself, you are told
-to leave it alone, because that server comes back by itself — in the window it was already in on
-Linux and macOS, and in a new one on Windows.
+to leave it alone, because that server comes back by itself — in the window it was already in,
+or on Windows in a new one if it was started from a prompt.
 
 ### Files the update keeps
 

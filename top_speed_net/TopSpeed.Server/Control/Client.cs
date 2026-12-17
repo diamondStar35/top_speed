@@ -142,14 +142,19 @@ namespace TopSpeed.Server.Control
 
                 // A server that left to update says so in its folder. On Linux and macOS this
                 // window waits for it and attaches again, and does not return from that. On
-                // Windows it cannot: the files the updater is about to replace are the ones this
-                // process is running from, and they stay locked until it has gone.
+                // Windows this process cannot wait: the files the updater is about to replace
+                // are the ones it is running from, and they stay locked until it has gone. A
+                // script waits in its place where it can, and this process leaves either way.
                 if (Updates.UpdateMarker.UpdateIsUnderWay(directory, out _))
                 {
                     if (OperatingSystem.IsWindows())
                     {
-                        WriteLine(LocalizationService.Translate(LocalizationService.Mark(
-                            "The server is updating. Run the program again once it is back.")));
+                        if (!WindowsReattach.TryWaitAndAttachAgain(directory))
+                        {
+                            WriteLine(LocalizationService.Translate(LocalizationService.Mark(
+                                "The server is updating. Run the program again once it is back.")));
+                        }
+
                         return;
                     }
 

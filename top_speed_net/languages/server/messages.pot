@@ -1259,6 +1259,10 @@ msgstr ""
 msgid "Porsche 911 GT3 RS"
 msgstr ""
 
+#: top_speed_net/TopSpeed.Server/Control/WindowsReattach.cs
+msgid "Press Enter to close this window."
+msgstr ""
+
 #: top_speed_net/TopSpeed.Shared/Data/Tracks/Parser/Validate.cs
 #, csharp-format
 msgid "Property '{0}' is outside any section."
@@ -1815,6 +1819,7 @@ msgid "The server is updating. Run the program again once it is back."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Control/Reattach.cs
+#: top_speed_net/TopSpeed.Server/Control/WindowsReattach.cs
 msgid ""
 "The server is updating. This window will attach to it again when it is back."
 msgstr ""
@@ -2358,6 +2363,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Data/Tracks/Parser/Rules.cs
 msgid "Weather transition seconds must be finite and non-negative."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Control/WindowsReattach.cs
+msgid "When the update is done, the server will start again in this window."
 msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Vehicles/Catalog/Data.cs

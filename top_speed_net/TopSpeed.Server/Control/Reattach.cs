@@ -21,7 +21,8 @@ namespace TopSpeed.Server.Control
     /// files, which is exactly why nothing stops that from happening. /bin/sh lives elsewhere,
     /// so a shell can wait through the rewrite untouched, and exec keeps the process id, so the
     /// terminal never changes hands. Windows cannot do this at all: there the files are locked
-    /// for as long as this process exists, so the window has to leave, and does.
+    /// for as long as this process exists, so the window has to leave, and does, leaving a
+    /// script in its place where it can (see <see cref="WindowsReattach"/>).
     /// </summary>
     internal static class ControlReattach
     {

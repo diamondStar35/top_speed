@@ -144,6 +144,15 @@ namespace TopSpeed.Server.Updates
             if (!OperatingSystem.IsWindows() && !Service.ServiceRuntime.IsRunningAsService)
                 return PrepareHandoff(root, updaterPath, zipPath, legacy);
 
+            // A server somebody started on Windows, in a window of its own, hands that window to a
+            // script that starts it again there, rather than closing it and leaving the updater to
+            // open a new one. Started before the updater, which is then told not to start the
+            // server itself: if the script could not be started, the updater still does. The old
+            // updater does not know that instruction, so a folder still using it keeps the old way.
+            Process? windowReturn = null;
+            if (OperatingSystem.IsWindows() && !Service.ServiceRuntime.IsRunningAsService && !legacy)
+                windowReturn = Control.WindowsReattach.TryStartWindowReturn(root, Environment.ProcessId);
+
             try
             {
                 var process = Process.GetCurrentProcess();
@@ -189,6 +198,11 @@ namespace TopSpeed.Server.Updates
                     if (OperatingSystem.IsWindows())
                         startInfo.ArgumentList.Add("--service-start");
                 }
+                else if (windowReturn != null)
+                {
+                    // The script in this window starts the server again once the update is done.
+                    startInfo.ArgumentList.Add("--no-restart");
+                }
 
                 var updater = Process.Start(startInfo);
 
@@ -198,16 +212,33 @@ namespace TopSpeed.Server.Updates
                 // files being replaced. Written after starting, because the id is the point and
                 // it is not known before; the server has its whole shutdown still to do, so this
                 // is long since on disk by the time anything can act on the server being gone.
-                // A server somebody started themselves is opened again by the updater when it
-                // finishes; a service comes back with no window at all. Recorded here because
-                // this is the only place that knows which of the two just happened.
-                if (updater != null)
-                    UpdateMarker.Raise(root, updater.Id, !Service.ServiceRuntime.IsRunningAsService);
+                // A server somebody started themselves is opened again when the update finishes,
+                // by the updater or by the script in its window; a service comes back with no
+                // window at all. Recorded here because this is the only place that knows which of
+                // the two just happened.
+                if (updater == null)
+                {
+                    EndWindowReturn(windowReturn);
+                    return true;
+                }
+
+                UpdateMarker.Raise(root, updater.Id, !Service.ServiceRuntime.IsRunningAsService);
+
+                if (windowReturn != null)
+                {
+                    windowReturn.Dispose();
+                    if (OperatingSystem.IsWindows())
+                        Control.WindowsReattach.AnnounceWindowReturn();
+                }
 
                 return true;
             }
             catch (Exception ex)
             {
+                // The script would otherwise wait for this server to exit, which it now will not
+                // do for the update, and start a second copy whenever somebody next closed it.
+                EndWindowReturn(windowReturn);
+
                 // Nothing is going to replace anything, so a wait for it to finish would be five
                 // minutes spent waiting for an update that never started.
                 UpdateMarker.Clear(root);
@@ -217,6 +248,27 @@ namespace TopSpeed.Server.Updates
                     ex.Message));
                 ConsoleSink.WriteLineFormat(LocalizationService.Mark("Could not launch updater: {0}"), ex.Message);
                 return false;
+            }
+        }
+
+        private static void EndWindowReturn(Process? windowReturn)
+        {
+            if (windowReturn == null)
+                return;
+
+            try
+            {
+                windowReturn.Kill();
+            }
+            catch (InvalidOperationException)
+            {
+            }
+            catch (System.ComponentModel.Win32Exception)
+            {
+            }
+            finally
+            {
+                windowReturn.Dispose();
             }
         }
 

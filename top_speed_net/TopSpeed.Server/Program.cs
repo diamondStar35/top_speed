@@ -4,6 +4,7 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using TopSpeed.Localization;
 using TopSpeed.Protocol;
+using TopSpeed.Server.CommandLine;
 using TopSpeed.Server.Commands;
 using TopSpeed.Server.Config;
 using TopSpeed.Server.Control;
@@ -26,6 +27,20 @@ namespace TopSpeed.Server
             LocalizationBootstrap.Configure(
                 ServerSettingsPeek.ReadLanguage(baseDirectory) ?? "en",
                 LocalizationBootstrap.ServerCatalogGroup);
+
+            // First of all, because everything below acts on the arguments, and acting on half of
+            // a mistyped line is how a slip in a service option became a server started instead.
+            // Ahead of service mode too: "--service install" is the likeliest slip of all, and
+            // the --service in it would otherwise leave no console to say so on.
+            var invalid = CommandLineCheck.FindInvalid(args);
+            if (invalid != null)
+            {
+                CommandSessions.UseConsoleSession(new ConsoleCommandSession());
+                ConsoleSink.WriteLineFormat(LocalizationService.Mark("Invalid option: {0}"), invalid);
+                ConsoleSink.WriteLine(string.Empty);
+                ShowHelp();
+                return 1;
+            }
 
             // Output and commands go through the session layer from here on, so that both the
             // console and a control connection are served by the same command code. The console

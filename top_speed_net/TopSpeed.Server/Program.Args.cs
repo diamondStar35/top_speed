@@ -45,6 +45,7 @@ namespace TopSpeed.Server
             ConsoleSink.WriteLine(LocalizationService.Mark("  --log-level <levels>    Comma-separated levels: error,warning,info,debug,all."));
             ConsoleSink.WriteLine(LocalizationService.Mark("  --log <levels>          Alias for --log-level."));
             ConsoleSink.WriteLine(LocalizationService.Mark("  --log-file <path>       Output log file path (e.g. log.txt)."));
+            ConsoleSink.WriteLine(LocalizationService.Mark("  --attach                Attach to the server running in this folder."));
             ConsoleSink.WriteLine(LocalizationService.Mark("  -h, --help              Show this help."));
             ConsoleSink.WriteLine(string.Empty);
             ConsoleSink.WriteLine(LocalizationService.Mark("Running as a service:"));

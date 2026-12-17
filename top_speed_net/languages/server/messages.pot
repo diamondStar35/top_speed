@@ -18,6 +18,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: top_speed_net/TopSpeed.Server/Program.Args.cs
+msgid "  --attach                Attach to the server running in this folder."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Program.Args.cs
 msgid "  --log <levels>          Alias for --log-level."
 msgstr ""
 
@@ -822,6 +826,11 @@ msgstr ""
 #: top_speed_net/TopSpeed.Server/Commands/Input.cs
 #: top_speed_net/TopSpeed.Server/Service/Menu.cs
 msgid "Invalid option number."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Program.cs
+#, csharp-format
+msgid "Invalid option: {0}"
 msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Data/Tracks/Parser/Rules.cs

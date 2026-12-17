@@ -82,6 +82,10 @@ Running the program with **any** option means you want to start a server, so it 
 attach to one already running. The single exception is `--attach`. Passing any option also
 mirrors the log to the console.
 
+An option it does not recognise stops it before it does anything: it says which one and shows
+the help. The same goes for an option given without its value, such as `--port` on its own.
+Nothing is started, so a slip can never leave a server running that you did not mean to start.
+
 | Option | Effect |
 | --- | --- |
 | `--port <number>` | Port to listen on, 1 to 65535. |

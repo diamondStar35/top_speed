@@ -39,6 +39,21 @@ namespace TopSpeed.Menu
                     () => _settings.ForceFeedback,
                     value => _settingsActions.UpdateSetting(() => _settings.ForceFeedback = value),
                     hintProvider: HintToggleProvider(LocalizationService.Mark("Enables force feedback or vibration if your controller supports it."))),
+                new CheckBox(LocalizationService.Mark("Controller tilt steering"),
+                    () => _settings.ControllerTiltSteering,
+                    value => _settingsActions.UpdateSetting(() => _settings.ControllerTiltSteering = value),
+                    hintProvider: HintToggleProvider(LocalizationService.Mark("Tilt a motion-capable controller left or right like a steering wheel. Bring both grips to the same height to center the steering."))),
+                new RadioButton(LocalizationService.Mark("Steam Controller trackpad reports"),
+                    new[]
+                    {
+                        LocalizationService.Mark("Off"),
+                        LocalizationService.Mark("Left trackpad"),
+                        LocalizationService.Mark("Right trackpad"),
+                        LocalizationService.Mark("Both trackpads")
+                    },
+                    () => (int)_settings.ControllerTrackpadMode,
+                    value => _settingsActions.UpdateSetting(() => _settings.ControllerTrackpadMode = (ControllerTrackpadMode)value),
+                    hintProvider: HintAdjustProvider(LocalizationService.Mark("In a race, swipe up for fuel, down for speed, left for tires, or right for the lap number. Click a trackpad for a summary."))),
                 new RadioButton(LocalizationService.Mark("Progressive keyboard input"),
                     new[]
                     {
@@ -64,7 +79,7 @@ namespace TopSpeed.Menu
 
             if (InteractionHints.IsAndroidPlatform())
             {
-                items.Insert(3,
+                items.Insert(5,
                     new CheckBox(
                         LocalizationService.Mark("Use motion sensors for steering"),
                         () => _settings.AndroidUseMotionSteering,

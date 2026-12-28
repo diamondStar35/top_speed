@@ -23,6 +23,8 @@ namespace TopSpeed.Input
         public PedalInvertMode ControllerBrakeInvertMode { get; set; }
         public PedalInvertMode ControllerClutchInvertMode { get; set; }
         public int ControllerSteeringDeadZone { get; set; }
+        public bool ControllerTiltSteering { get; set; }
+        public ControllerTrackpadMode ControllerTrackpadMode { get; set; }
         public State ControllerCenter { get; set; }
 
         public bool ForceFeedback { get; set; }
@@ -122,6 +124,8 @@ namespace TopSpeed.Input
             ControllerBrakeInvertMode = PedalInvertMode.Auto;
             ControllerClutchInvertMode = PedalInvertMode.Auto;
             ControllerSteeringDeadZone = 1;
+            ControllerTiltSteering = false;
+            ControllerTrackpadMode = ControllerTrackpadMode.Both;
             ControllerCenter = default;
 
             ForceFeedback = false;

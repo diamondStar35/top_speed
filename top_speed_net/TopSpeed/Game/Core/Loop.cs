@@ -1,3 +1,5 @@
+using TopSpeed.Input;
+
 namespace TopSpeed.Game
 {
     internal sealed partial class Game
@@ -7,7 +9,6 @@ namespace TopSpeed.Game
             _input.Update();
             UpdateDriveTouchControls(deltaSeconds);
             UpdateMultiplayerMenuTouchControls();
-            _driveInput.Run(_input.CaptureDriveInputFrame(), deltaSeconds);
 
             TryShowDeviceChoiceDialog();
 
@@ -18,12 +19,12 @@ namespace TopSpeed.Game
             // The full driving block is multiplayer-only, but the lighter menu-navigation trap applies
             // in every race mode so a menu that opens mid-race (e.g. the pit-stop choice dialog) always
             // keeps its navigation keys/buttons for itself. See DriveInput.IsInputTrappedByMenu.
+            var inRace = IsRaceState(_state);
+            var isDriving = inRace && _state != AppState.Paused;
             _driveInput.SetOverlayInputBlocked(_state == AppState.MultiplayerRace && overlayDialogActive);
-            _driveInput.SetMenuNavigationActive(
-                (_state == AppState.SingleRace
-                 || _state == AppState.TimeTrial
-                 || _state == AppState.MultiplayerRace)
-                && overlayDialogActive);
+            _driveInput.SetMenuNavigationActive(isDriving && overlayDialogActive);
+            var trackpadMode = isDriving ? _settings.ControllerTrackpadMode : ControllerTrackpadMode.Off;
+            _driveInput.Run(_input.CaptureDriveInputFrame(inRace && _settings.ControllerTiltSteering, trackpadMode), deltaSeconds);
 
             HandleGlobalVolumeShortcuts();
             UpdateTextInputPrompt();

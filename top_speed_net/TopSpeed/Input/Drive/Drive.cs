@@ -4,7 +4,9 @@ namespace TopSpeed.Input
 {
     internal sealed partial class DriveInput
     {
-        private int ComputeSteering()
+        private const int TiltStickOverrideThreshold = 5;
+
+        private int ComputeSteering(int? tiltSteering)
         {
             if (!_allowDrivingInput || _overlayInputBlocked)
                 return 0;
@@ -15,6 +17,11 @@ namespace TopSpeed.Input
                 var left = ApplySteeringDeadZone(ResolveSteerLeftAxis());
                 var right = ApplySteeringDeadZone(ResolveSteerRightAxis());
                 controllerSteer = left != 0 ? -left : right;
+                if (tiltSteering is { } tilt && !_menuNavigationActive
+                    && Math.Abs(controllerSteer) <= TiltStickOverrideThreshold)
+                {
+                    controllerSteer = tilt;
+                }
             }
 
             if (!UseKeyboard)

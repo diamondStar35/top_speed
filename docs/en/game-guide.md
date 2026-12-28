@@ -380,6 +380,12 @@ Select device chooses keyboard, controller, or both.
 
 Force feedback enables controller vibration/force feedback when supported.
 
+Controller tilt steering is off by default. To use it with a Steam Controller or another gamepad that exposes motion sensors, set Select device to Controller or Both, then enable Controller tilt steering. Hold the controller upright like a steering wheel and roll it left or right. Full steering takes about 45 degrees of tilt. Bring both grips back to the same height to center the steering. You can still steer with your mapped controller controls.
+
+If Steam Input presents your controller as a virtual gamepad without motion sensors, use the controller directly with Top Speed or set Steam Input's Gyro to Joystick (Deflection) to output to the left stick. The default controller steering bindings already use the left stick.
+
+Steam Controller trackpad reports work during a race on the 2026 Steam Controller when Top Speed can read its trackpads directly. Swipe up for fuel, down for speed, left for tires, or right for the lap number. The report plays when you lift your thumb. A physical click reads a short summary with speed, fuel, tire wear, and lap number. Either pad works by default. Use Steam Controller trackpad reports in Controls to select one pad or turn the shortcuts off.
+
 Progressive keyboard input controls how quickly steering, throttle, and brake ramp while keys are held. If this setting is off, it will have no effect.
 
 To clarify more, keyboard is binary. It does not have progressive input such as joystick or gestures. This setting tries to simulate some kind of progressive input by letting you choose between a minimum of 0.25 seconds to 1.0 seconds. During this period, actions such as throttle, brake, and steering ramp up until they reach to full at the end of that short time window.
@@ -394,7 +400,7 @@ If this specific sensor is not found, the game falls back to a normal rotation v
 
 Map keyboard keys opens keyboard remapping for driving actions.
 
-Map controller keys opens controller remapping.
+Map controller keys opens controller remapping. The default clutch binding is Slider 1 plus for a wheel with a clutch pedal. On a gamepad such as the Steam Controller, select Clutch and press an unused button, such as D-pad Down with the default driving bindings. Hold that button to disengage the clutch.
 
 Throttle pedal direction, brake pedal direction, and clutch pedal direction can be Auto, Normal, or Inverted. They help if some of your controls on your joystick are detected wrong or inverted, this setting may help.
 

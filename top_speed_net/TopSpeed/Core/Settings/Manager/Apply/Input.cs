@@ -88,6 +88,8 @@ namespace TopSpeed.Core.Settings
             settings.ControllerBrakeInvertMode = ReadEnum(controller.BrakeInvertMode, settings.ControllerBrakeInvertMode, "input.controller.brakeInvertMode", issues);
             settings.ControllerClutchInvertMode = ReadEnum(controller.ClutchInvertMode, settings.ControllerClutchInvertMode, "input.controller.clutchInvertMode", issues);
             settings.ControllerSteeringDeadZone = ClampInt(controller.SteeringDeadZone, settings.ControllerSteeringDeadZone, 1, 5, "input.controller.steeringDeadZone", issues);
+            settings.ControllerTiltSteering = controller.TiltSteering ?? settings.ControllerTiltSteering;
+            settings.ControllerTrackpadMode = ReadEnum(controller.TrackpadMode, settings.ControllerTrackpadMode, "input.controller.trackpadMode", issues);
 
             if (controller.Center == null)
                 return;

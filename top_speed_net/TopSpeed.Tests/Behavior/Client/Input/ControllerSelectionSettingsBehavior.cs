@@ -75,6 +75,36 @@ public sealed class ControllerSelectionSettingsBehaviorTests : IDisposable
         settings.ControllerSelectionMode.Should().Be(ControllerSelectionMode.Manual);
     }
 
+    [Fact]
+    public void SaveAndLoad_PreservesTiltOptInAndDefaultsToOff()
+    {
+        var manager = new SettingsManager(SettingsPath);
+        var settings = new DriveSettings { ControllerTiltSteering = true };
+        manager.Save(settings);
+
+        manager.Load().Settings.ControllerTiltSteering.Should().BeTrue();
+
+        settings.RestoreDefaults();
+        manager.Save(settings);
+
+        manager.Load().Settings.ControllerTiltSteering.Should().BeFalse();
+    }
+
+    [Fact]
+    public void SaveAndLoad_PreservesTrackpadSelectionAndDefaultsToBoth()
+    {
+        var manager = new SettingsManager(SettingsPath);
+        var settings = new DriveSettings { ControllerTrackpadMode = ControllerTrackpadMode.Off };
+        manager.Save(settings);
+
+        manager.Load().Settings.ControllerTrackpadMode.Should().Be(ControllerTrackpadMode.Off);
+
+        settings.RestoreDefaults();
+        manager.Save(settings);
+
+        manager.Load().Settings.ControllerTrackpadMode.Should().Be(ControllerTrackpadMode.Both);
+    }
+
     public void Dispose()
     {
         if (Directory.Exists(_directory))

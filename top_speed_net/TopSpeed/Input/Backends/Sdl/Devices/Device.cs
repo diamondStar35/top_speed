@@ -12,6 +12,7 @@ namespace TopSpeed.Input.Backends.Sdl
         private readonly Gamepad? _gamepad;
         private readonly HapticDevice? _haptic;
         private readonly ControllerDisplayProfile _displayProfile;
+        private readonly TrackpadReports? _trackpadReports;
         private State _state;
         private PowerInfo _powerInfo;
         private bool _connected;
@@ -28,6 +29,8 @@ namespace TopSpeed.Input.Backends.Sdl
             _gamepad = gamepad;
             _haptic = haptic;
             _displayProfile = displayProfile;
+            if (gamepad is { VendorId: 0x28de, ProductId: >= 0x1302 and <= 0x1305, TouchpadCount: 2 })
+                _trackpadReports = new TrackpadReports();
             _connected = true;
         }
 
@@ -87,8 +90,13 @@ namespace TopSpeed.Input.Backends.Sdl
             _powerInfo = value;
         }
 
+        public DriveIntent? ReadTrackpadReport(ControllerTrackpadMode mode) => _trackpadReports?.Read(mode);
+
+        public void HandleTrackpadEvent(in ControllerEvent value) => _trackpadReports?.HandleEvent(in value);
+
         public void Dispose()
         {
+            ReadTiltSteering(false);
             StopAllFeedback();
             _haptic?.Dispose();
             _gamepad?.Dispose();

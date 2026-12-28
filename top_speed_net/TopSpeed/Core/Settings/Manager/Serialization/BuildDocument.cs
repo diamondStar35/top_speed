@@ -54,6 +54,8 @@ namespace TopSpeed.Core.Settings
                         BrakeInvertMode = (int)settings.ControllerBrakeInvertMode,
                         ClutchInvertMode = (int)settings.ControllerClutchInvertMode,
                         SteeringDeadZone = settings.ControllerSteeringDeadZone,
+                        TiltSteering = settings.ControllerTiltSteering,
+                        TrackpadMode = (int)settings.ControllerTrackpadMode,
                         Center = new SettingsControllerCenterDocument
                         {
                             X = settings.ControllerCenter.X,

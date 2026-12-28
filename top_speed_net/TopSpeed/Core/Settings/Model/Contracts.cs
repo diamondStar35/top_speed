@@ -172,6 +172,8 @@ namespace TopSpeed.Core.Settings
         [DataMember(Name = "brakeInvertMode")] public int? BrakeInvertMode { get; set; }
         [DataMember(Name = "clutchInvertMode")] public int? ClutchInvertMode { get; set; }
         [DataMember(Name = "steeringDeadZone")] public int? SteeringDeadZone { get; set; }
+        [DataMember(Name = "tiltSteering")] public bool? TiltSteering { get; set; }
+        [DataMember(Name = "trackpadMode")] public int? TrackpadMode { get; set; }
         [DataMember(Name = "center")] public SettingsControllerCenterDocument? Center { get; set; }
     }
 

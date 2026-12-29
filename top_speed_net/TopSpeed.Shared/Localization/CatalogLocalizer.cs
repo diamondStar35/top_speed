@@ -75,8 +75,8 @@ namespace TopSpeed.Localization
         {
             foreach (var candidate in BuildLanguageCandidates(languageCode))
             {
-                var moFile = Path.Combine(languagesRoot, candidate, "messages.mo");
-                if (!File.Exists(moFile))
+                var moFile = FindCatalogFile(languagesRoot, candidate);
+                if (moFile == null)
                     continue;
 
                 try
@@ -88,6 +88,35 @@ namespace TopSpeed.Localization
                 {
                     continue;
                 }
+            }
+
+            return null;
+        }
+
+        // Language codes are lowercase, but a folder can be named "pt-BR", which is a different name on Linux.
+        private static string? FindCatalogFile(string languagesRoot, string languageCode)
+        {
+            var exact = Path.Combine(languagesRoot, languageCode, "messages.mo");
+            if (File.Exists(exact))
+                return exact;
+
+            try
+            {
+                foreach (var directory in Directory.GetDirectories(languagesRoot))
+                {
+                    if (LanguageCode.Normalize(Path.GetFileName(directory)) != languageCode)
+                        continue;
+
+                    var moFile = Path.Combine(directory, "messages.mo");
+                    if (File.Exists(moFile))
+                        return moFile;
+                }
+            }
+            catch (IOException)
+            {
+            }
+            catch (UnauthorizedAccessException)
+            {
             }
 
             return null;

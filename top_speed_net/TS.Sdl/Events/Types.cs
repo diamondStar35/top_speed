@@ -240,6 +240,20 @@ namespace TS.Sdl.Events
     }
 
     [StructLayout(LayoutKind.Sequential)]
+    public struct GamepadTouchpadEvent
+    {
+        public EventType Type;
+        private uint _reserved;
+        public ulong Timestamp;
+        public uint Which;
+        public int Touchpad;
+        public int Finger;
+        public float X;
+        public float Y;
+        public float Pressure;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
     public struct TouchFingerEvent
     {
         public EventType Type;
@@ -293,6 +307,7 @@ namespace TS.Sdl.Events
         [FieldOffset(0)] public GamepadDeviceEvent GamepadDevice;
         [FieldOffset(0)] public GamepadAxisEvent GamepadAxis;
         [FieldOffset(0)] public GamepadButtonEvent GamepadButton;
+        [FieldOffset(0)] public GamepadTouchpadEvent GamepadTouchpad;
         [FieldOffset(0)] public TouchFingerEvent TouchFinger;
         [FieldOffset(0)] public PinchFingerEvent Pinch;
         [FieldOffset(0)] public SensorEvent Sensor;

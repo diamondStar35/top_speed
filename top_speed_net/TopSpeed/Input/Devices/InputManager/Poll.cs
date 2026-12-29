@@ -199,10 +199,13 @@ namespace TopSpeed.Input
             return _controllerBackend.TryGetState(out state);
         }
 
-        public DriveInputFrame CaptureDriveInputFrame()
+        public DriveInputFrame CaptureDriveInputFrame(bool tiltSteeringEnabled, ControllerTrackpadMode trackpadMode)
         {
             var hasController = _controllerBackend.TryGetState(out var controllerState);
-            return new DriveInputFrame(_current, hasController, controllerState, ActiveControllerIsRacingWheel);
+            var useController = hasController && !_suspended;
+            var tiltSteering = _controllerBackend.ReadTiltSteering(tiltSteeringEnabled && useController);
+            var trackpadReport = _controllerBackend.ReadTrackpadReport(useController ? trackpadMode : ControllerTrackpadMode.Off);
+            return new DriveInputFrame(_current, hasController, controllerState, ActiveControllerIsRacingWheel, tiltSteering, trackpadReport);
         }
 
         public void ResetState()

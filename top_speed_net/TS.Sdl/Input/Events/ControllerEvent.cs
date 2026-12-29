@@ -10,7 +10,9 @@ namespace TS.Sdl.Input
             int index = -1,
             int value = 0,
             bool down = false,
-            PowerInfo power = default)
+            PowerInfo power = default,
+            float x = 0f,
+            float y = 0f)
         {
             Kind = kind;
             Source = source;
@@ -20,6 +22,8 @@ namespace TS.Sdl.Input
             Value = value;
             Down = down;
             Power = power;
+            X = x;
+            Y = y;
         }
 
         public ControllerEventKind Kind { get; }
@@ -30,5 +34,7 @@ namespace TS.Sdl.Input
         public int Value { get; }
         public bool Down { get; }
         public PowerInfo Power { get; }
+        public float X { get; }
+        public float Y { get; }
     }
 }

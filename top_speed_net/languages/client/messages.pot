@@ -354,6 +354,10 @@ msgstr ""
 msgid "Both Shift keys"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid "Both trackpads"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Actions/Room.cs
 msgid "Bots can only be managed by the host in race-with-bots rooms."
 msgstr ""
@@ -813,6 +817,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
 msgid "Controller selection"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid "Controller tilt steering"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Input/Backends/Sdl/Discovery/Display.cs
@@ -1684,6 +1692,12 @@ msgid ""
 "everyone in this room."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid ""
+"In a race, swipe up for fuel, down for speed, left for tires, or right for "
+"the lap number. Click a trackpad for a summary."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Menu/Build/Options/Game.cs
 msgid "Include custom tracks in randomization"
 msgstr ""
@@ -2113,6 +2127,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Input/Display/Text.cs
 msgid "Left stick up"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid "Left trackpad"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Input/Display/Text.cs
@@ -3404,6 +3422,10 @@ msgstr ""
 msgid "Right stick up"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid "Right trackpad"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Input/Display/Text.cs
 msgid "Right trigger"
 msgstr ""
@@ -3962,6 +3984,10 @@ msgstr ""
 msgid "Start the game"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid "Steam Controller trackpad reports"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Input/Drive/Bind.cs
 msgid "Steer left"
 msgstr ""
@@ -4460,6 +4486,12 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
 msgid "Throttle pedal direction"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid ""
+"Tilt a motion-capable controller left or right like a steering wheel. Bring "
+"both grips to the same height to center the steering."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Build/Core.cs
@@ -5519,6 +5551,11 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
 #, csharp-format
+msgid "fuel {0:F0} percent"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
+#, csharp-format
 msgid "fuel {0:F1} gallons, {1:F0} percent"
 msgstr ""
 
@@ -5964,6 +6001,11 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
 #, csharp-format
+msgid "tires {0:F0} percent wear"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
+#, csharp-format
 msgid "tires {0:F0} percent wear, {1:F0} degrees Celsius, {2}, {3}"
 msgstr ""
 
@@ -6024,12 +6066,22 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
 #, csharp-format
+msgid "{0:F0} kilometers per hour"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
+#, csharp-format
 msgid "{0:F0} kilometers per hour, {1:F0} RPM, {2:F0} horsepower"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
 #, csharp-format
 msgid "{0:F0} meters traveled"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
+#, csharp-format
+msgid "{0:F0} miles per hour"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
@@ -6238,6 +6290,11 @@ msgstr ""
 #: top_speed_net/TopSpeed/Drive/Session/Systems/PlayerInfo.cs
 #, csharp-format
 msgid "{0}, {1}, using {2}."
+msgstr ""
+
+#: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
+#, csharp-format
+msgid "{0}. {1}. {2}. {3}."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Drive/Results/ResultCatalog.cs

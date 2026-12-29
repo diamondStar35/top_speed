@@ -29,7 +29,7 @@ namespace TopSpeed.Input
         void SetTouchZones(IReadOnlyList<TouchZone> zones);
         void ClearTouchZones();
         bool TryGetControllerState(out State state);
-        DriveInputFrame CaptureDriveInputFrame();
+        DriveInputFrame CaptureDriveInputFrame(bool tiltSteeringEnabled, ControllerTrackpadMode trackpadMode);
         void SetDeviceMode(InputDeviceMode mode);
         void SetControllerSelectionMode(ControllerSelectionMode mode);
         bool TryGetAutomaticControllerSelection(out string name);

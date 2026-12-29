@@ -51,6 +51,8 @@ namespace TopSpeed.Input.Backends.Disabled
         }
 
         public bool IsAnyButtonHeld() => false;
+        public int? ReadTiltSteering(bool enabled) => null;
+        public DriveIntent? ReadTrackpadReport(ControllerTrackpadMode mode) => null;
 
         public void SetControllerSelectionMode(ControllerSelectionMode mode)
         {

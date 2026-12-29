@@ -158,6 +158,8 @@ internal static class InputHarness
         }
 
         public bool IsAnyButtonHeld() => Enabled && AnyButtonHeld;
+        public int? ReadTiltSteering(bool enabled) => null;
+        public DriveIntent? ReadTrackpadReport(ControllerTrackpadMode mode) => null;
 
         public void SetControllerSelectionMode(ControllerSelectionMode mode)
         {

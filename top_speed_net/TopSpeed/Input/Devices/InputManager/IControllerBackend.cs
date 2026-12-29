@@ -19,6 +19,8 @@ namespace TopSpeed.Input
         bool TryGetAutomaticControllerSelection(out string name);
         void Update();
         bool TryGetState(out State state);
+        int? ReadTiltSteering(bool enabled);
+        DriveIntent? ReadTrackpadReport(ControllerTrackpadMode mode);
         bool TryPollState(out State state);
         bool IsAnyButtonHeld();
         bool TryGetPendingChoices(out IReadOnlyList<Choice> choices);

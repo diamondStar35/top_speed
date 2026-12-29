@@ -109,6 +109,20 @@ namespace TopSpeed.Input.Backends.Sdl
             return true;
         }
 
+        public int? ReadTiltSteering(bool enabled)
+        {
+            return _enabled && _device is { IsAvailable: true } device
+                ? device.ReadTiltSteering(enabled)
+                : null;
+        }
+
+        public DriveIntent? ReadTrackpadReport(ControllerTrackpadMode mode)
+        {
+            return _enabled && _device is { IsAvailable: true } device
+                ? device.ReadTrackpadReport(mode)
+                : null;
+        }
+
         public bool TryPollState(out State state)
         {
             if (_disposed || !_enabled)
@@ -203,6 +217,8 @@ namespace TopSpeed.Input.Backends.Sdl
 
         public void Suspend()
         {
+            ReadTiltSteering(false);
+            ReadTrackpadReport(ControllerTrackpadMode.Off);
         }
 
         public void Resume()
@@ -271,6 +287,9 @@ namespace TopSpeed.Input.Backends.Sdl
         private void HandleEvent(ControllerEvent controllerEvent)
         {
             var device = _device;
+            if (device != null && controllerEvent.InstanceId == device.InstanceId)
+                device.HandleTrackpadEvent(in controllerEvent);
+
             if (controllerEvent.Kind == ControllerEventKind.BatteryUpdated)
             {
                 if (device != null && controllerEvent.InstanceId == device.InstanceId)

@@ -104,6 +104,20 @@ namespace TS.Sdl.Input
                         value.GamepadButton.Down);
                     return true;
 
+                case EventType.GamepadTouchpadDown:
+                case EventType.GamepadTouchpadUp:
+                    var touch = value.GamepadTouchpad;
+                    controllerEvent = new ControllerEvent(
+                        touch.Type == EventType.GamepadTouchpadDown ? ControllerEventKind.TouchpadDown : ControllerEventKind.TouchpadUp,
+                        ControllerEventSource.Gamepad,
+                        touch.Which,
+                        touch.Timestamp,
+                        touch.Touchpad,
+                        touch.Finger,
+                        x: touch.X,
+                        y: touch.Y);
+                    return true;
+
                 case EventType.SensorUpdate:
                     controllerEvent = new ControllerEvent(
                         ControllerEventKind.SensorUpdated,

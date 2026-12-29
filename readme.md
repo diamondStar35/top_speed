@@ -53,6 +53,12 @@ dotnet publish TopSpeed/TopSpeed.csproj -c Release -f net10.0-windows -r win-x64
 Publish profiles select the server's runtime, bundled .NET runtime, updater, and package directory.
 Per-platform release scripts live in `top_speed_net/scripts/build/`.
 
+The desktop client bundles [SDL 3.4.22](https://github.com/libsdl-org/SDL/releases/tag/release-3.4.22)
+for Steam Controller trackpad support.
+Windows and macOS use the upstream x64 DLL and universal framework binary. The Linux x64 library
+uses the upstream source release, CMake Release with dynamically loaded dependencies, and Zig
+0.17.1 targeting `x86_64-linux-gnu.2.34`. The Linux bundle is stripped with `strip --strip-unneeded`.
+
 See [the testing guide](docs/testing.md) for verification and listening checks,
 [the game guide](docs/game-guide.md) for player instructions, and [AGENTS.md](AGENTS.md) for
 repository-specific engineering rules and platform publish commands.

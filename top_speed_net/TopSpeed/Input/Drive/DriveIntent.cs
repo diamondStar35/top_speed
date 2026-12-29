@@ -24,7 +24,8 @@ namespace TopSpeed.Input
         ReportTireState,
         TrackName,
         Pause,
-        Pit
+        Pit,
+        ReportSummary
     }
 }
 

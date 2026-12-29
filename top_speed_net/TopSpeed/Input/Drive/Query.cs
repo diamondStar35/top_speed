@@ -99,13 +99,17 @@ namespace TopSpeed.Input
             return IsKeyDown(_lastState, key) && !IsKeyDown(_prevState, key);
         }
 
-        private DriveIntentState CaptureIntentState()
+        private DriveIntentState CaptureIntentState(int? tiltSteering, DriveIntent? trackpadReport)
         {
             var triggered = new bool[Enum.GetValues(typeof(DriveIntent)).Length];
             foreach (var pair in _intentBindings)
                 triggered[(int)pair.Key] = EvaluateIntentTrigger(pair.Key);
 
-            var steering = ComputeSteering();
+            if (UseController && _allowAuxiliaryInput && trackpadReport is { } report
+                && (!_overlayInputBlocked || IsAllowedDuringOverlay(report)))
+                triggered[(int)report] = true;
+
+            var steering = ComputeSteering(tiltSteering);
             var throttle = ComputeThrottle();
             var brake = ComputeBrake();
             var clutch = ComputeClutch();
@@ -157,6 +161,7 @@ namespace TopSpeed.Input
                 case DriveIntent.ReportSpeed:
                 case DriveIntent.ReportFuel:
                 case DriveIntent.ReportTireState:
+                case DriveIntent.ReportSummary:
                 case DriveIntent.TrackName:
                     return true;
                 default:

@@ -70,6 +70,7 @@ namespace TopSpeed.Drive.Session.Systems
             HandleSpeedReportRequest();
             HandleFuelReportRequest();
             HandleTireReportRequest();
+            HandleSummaryReportRequest();
             HandleDistanceReportRequest();
         }
 
@@ -134,7 +135,7 @@ namespace TopSpeed.Drive.Session.Systems
         private void HandleCurrentLapNumberRequest()
         {
             if (_input.Intents.IsTriggered(DriveIntent.CurrentLapNr) && IsReportable())
-                _speakText(LocalizationService.Format(LocalizationService.Mark("Lap {0}"), Math.Min(_getLap(), _getLapLimit())));
+                _speakText(BuildLapNumberPhrase());
         }
 
         private void HandleCurrentRacePercentageRequest()
@@ -225,6 +226,25 @@ namespace TopSpeed.Drive.Session.Systems
             _speakText(BuildTireStatusPhrase());
         }
 
+        private void HandleSummaryReportRequest()
+        {
+            if (!_input.Intents.IsTriggered(DriveIntent.ReportSummary) || !IsReportable())
+                return;
+
+            var speed = _settings.Units == UnitSystem.Imperial
+                ? LocalizationService.Format(LocalizationService.Mark("{0:F0} miles per hour"), _car.SpeedKmh * KmToMiles)
+                : LocalizationService.Format(LocalizationService.Mark("{0:F0} kilometers per hour"), _car.SpeedKmh);
+            _speakText(LocalizationService.Format(
+                LocalizationService.Mark("{0}. {1}. {2}. {3}."),
+                speed,
+                LocalizationService.Translate(BuildFuelStatusPhrase(brief: true)),
+                LocalizationService.Translate(BuildTireStatusPhrase(brief: true)),
+                BuildLapNumberPhrase()));
+        }
+
+        private string BuildLapNumberPhrase() =>
+            LocalizationService.Format(LocalizationService.Mark("Lap {0}"), Math.Min(_getLap(), _getLapLimit()));
+
         private void HandleDistanceReportRequest()
         {
             if (!_input.Intents.IsTriggered(DriveIntent.ReportDistance) || !IsReportable())
@@ -249,7 +269,7 @@ namespace TopSpeed.Drive.Session.Systems
             }
         }
 
-        private string BuildFuelStatusPhrase()
+        private string BuildFuelStatusPhrase(bool brief = false)
         {
             if (!_car.FuelConsumptionEnabled)
                 return LocalizationService.Mark("fuel consumption off");
@@ -259,6 +279,8 @@ namespace TopSpeed.Drive.Session.Systems
             var fuelPercent = tankLiters > 0f
                 ? Math.Max(0f, Math.Min(100f, (remainingLiters / tankLiters) * 100f))
                 : 0f;
+            if (brief)
+                return LocalizationService.Format(LocalizationService.Mark("fuel {0:F0} percent"), fuelPercent);
 
             if (_settings.Units == UnitSystem.Imperial)
             {
@@ -295,12 +317,14 @@ namespace TopSpeed.Drive.Session.Systems
                 fuelPercent);
         }
 
-        private string BuildTireStatusPhrase()
+        private string BuildTireStatusPhrase(bool brief = false)
         {
             if (!_car.TireWearEnabled)
                 return LocalizationService.Mark("tire wear off");
 
             var wearPercent = Math.Max(0f, Math.Min(100f, _car.TireWearPercent));
+            if (brief)
+                return LocalizationService.Format(LocalizationService.Mark("tires {0:F0} percent wear"), wearPercent);
             var temperatureC = _car.TireTemperatureC;
             var wearState = ResolveTireWearState(wearPercent);
             var temperatureState = TireTemperatureStatus.ResolvePhrase(

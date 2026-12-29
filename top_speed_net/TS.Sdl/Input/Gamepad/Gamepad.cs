@@ -128,6 +128,10 @@ namespace TS.Sdl.Input
             Serial);
         public short GetAxis(GamepadAxis axis) => SDL_GetGamepadAxis(_handle, axis);
         public bool GetButton(GamepadButton button) => SDL_GetGamepadButton(_handle, button);
+        public int TouchpadCount => SDL_GetNumGamepadTouchpads(_handle);
+        public bool HasSensor(SensorType type) => SDL_GamepadHasSensor(_handle, type);
+        public bool SetSensorEnabled(SensorType type, bool enabled) => SDL_SetGamepadSensorEnabled(_handle, type, enabled);
+        public bool TryGetSensorData(SensorType type, float[] data) => SDL_GetGamepadSensorData(_handle, type, data, data.Length);
         public bool Rumble(ushort low, ushort high, int durationMs) => SDL_RumbleGamepad(_handle, low, high, (uint)durationMs);
         public bool RumbleTriggers(ushort left, ushort right, int durationMs) => SDL_RumbleGamepadTriggers(_handle, left, right, (uint)durationMs);
         public bool SetLed(byte red, byte green, byte blue) => SDL_SetGamepadLED(_handle, red, green, blue);
@@ -208,6 +212,21 @@ namespace TS.Sdl.Input
         [DllImport(LibraryName, EntryPoint = "SDL_GetGamepadButton", CallingConvention = CallingConvention.Cdecl)]
         [return: MarshalAs(UnmanagedType.I1)]
         private static extern bool SDL_GetGamepadButton(IntPtr gamepad, GamepadButton button);
+
+        [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)]
+        private static extern int SDL_GetNumGamepadTouchpads(IntPtr gamepad);
+
+        [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)]
+        [return: MarshalAs(UnmanagedType.I1)]
+        private static extern bool SDL_GamepadHasSensor(IntPtr gamepad, SensorType type);
+
+        [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)]
+        [return: MarshalAs(UnmanagedType.I1)]
+        private static extern bool SDL_SetGamepadSensorEnabled(IntPtr gamepad, SensorType type, [MarshalAs(UnmanagedType.I1)] bool enabled);
+
+        [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)]
+        [return: MarshalAs(UnmanagedType.I1)]
+        private static extern bool SDL_GetGamepadSensorData(IntPtr gamepad, SensorType type, [Out] float[] data, int count);
 
         [DllImport(LibraryName, EntryPoint = "SDL_RumbleGamepad", CallingConvention = CallingConvention.Cdecl)]
         [return: MarshalAs(UnmanagedType.I1)]

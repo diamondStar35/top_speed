@@ -12,6 +12,8 @@ namespace TS.Sdl.Input
         HatMotion = 7,
         BatteryUpdated = 8,
         UpdateComplete = 9,
-        SensorUpdated = 10
+        SensorUpdated = 10,
+        TouchpadDown = 11,
+        TouchpadUp = 12
     }
 }

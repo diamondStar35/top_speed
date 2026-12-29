@@ -8,7 +8,7 @@ namespace TopSpeed.Input
         public void Run(DriveInputFrame frame, float deltaSeconds)
         {
             var controller = frame.HasController ? frame.ControllerState : (State?)null;
-            Run(frame.KeyboardState, controller, deltaSeconds, frame.ControllerIsRacingWheel);
+            Run(frame.KeyboardState, controller, deltaSeconds, frame.ControllerIsRacingWheel, frame.TiltSteering, frame.TrackpadReport);
         }
 
         public void Run(InputState input, float deltaSeconds)
@@ -21,7 +21,7 @@ namespace TopSpeed.Input
             Run(input, controller, deltaSeconds, controllerIsRacingWheel: false);
         }
 
-        public void Run(InputState input, State? controller, float deltaSeconds, bool controllerIsRacingWheel)
+        public void Run(InputState input, State? controller, float deltaSeconds, bool controllerIsRacingWheel, int? tiltSteering = null, DriveIntent? trackpadReport = null)
         {
             _prevState.CopyFrom(_lastState);
             _lastState.CopyFrom(input);
@@ -59,7 +59,7 @@ namespace TopSpeed.Input
                 UpdatePedalCalibrationSamples();
 
             UpdateSimulatedInputs(deltaSeconds);
-            _intentState = CaptureIntentState();
+            _intentState = CaptureIntentState(tiltSteering, trackpadReport);
         }
 
         public void SetCenter(State center)

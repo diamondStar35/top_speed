@@ -12,5 +12,7 @@ namespace TopSpeed.Updater
         public int WorkerProcessId { get; set; }
         public string WorkerDirectory { get; set; } = string.Empty;
         public string Error { get; set; } = string.Empty;
+        public bool NoRestart { get; set; }
+        public bool StartService { get; set; }
     }
 }

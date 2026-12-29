@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 23:07+0300\n"
+"POT-Creation-Date: 2026-12-16 02:34-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4210,6 +4210,11 @@ msgstr ""
 msgid "The current race was stopped."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Core/Updates/Service.cs
+#, csharp-format
+msgid "The download is incomplete. Expected {0} bytes but received {1}."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Game/Settings/Issues.cs
 msgid ""
 "The entire settings file could not be parsed. Defaults were loaded. Review "
@@ -4812,11 +4817,6 @@ msgstr ""
 msgid "Update download failed."
 msgstr ""
 
-#: top_speed_net/TopSpeed/Core/Updates/Service.cs
-#, csharp-format
-msgid "Update package '{0}' was not found in the latest release."
-msgstr ""
-
 #: top_speed_net/TopSpeed/Game/Updates/Install.cs
 msgid "Update package invalid"
 msgstr ""
@@ -4932,6 +4932,13 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Application/VehiclePackages/Keep.cs
 msgid "Vehicle not saved"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Core/Updates/Service.cs
+#, csharp-format
+msgid ""
+"Version {0} is available, but its download has not finished publishing yet. "
+"This usually clears within a few minutes. Please try again shortly."
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Lifecycle/Shortcuts.cs

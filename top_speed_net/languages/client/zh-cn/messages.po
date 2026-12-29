@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: top_speed\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 23:07+0300\n"
-"PO-Revision-Date: 2026-12-14 10:33\n"
+"POT-Creation-Date: 2026-12-16 02:34-0500\n"
+"PO-Revision-Date: 2026-12-29 15:55\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
 "Language: zh_CN\n"
@@ -4055,6 +4055,11 @@ msgstr "连接尝试因未知原因失败。"
 msgid "The current race was stopped."
 msgstr "当前比赛已停止。"
 
+#: top_speed_net/TopSpeed/Core/Updates/Service.cs
+#, csharp-format
+msgid "The download is incomplete. Expected {0} bytes but received {1}."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Game/Settings/Issues.cs
 msgid "The entire settings file could not be parsed. Defaults were loaded. Review this error before continuing."
 msgstr "整个设置文件无法解析，已加载默认值。请在继续之前检查此错误。"
@@ -4627,11 +4632,6 @@ msgstr "更新下载完成。"
 msgid "Update download failed."
 msgstr "更新下载失败。"
 
-#: top_speed_net/TopSpeed/Core/Updates/Service.cs
-#, csharp-format
-msgid "Update package '{0}' was not found in the latest release."
-msgstr "在最新版本中未找到更新包 '{0}'。"
-
 #: top_speed_net/TopSpeed/Game/Updates/Install.cs
 msgid "Update package invalid"
 msgstr "更新包无效"
@@ -4744,6 +4744,11 @@ msgstr "车辆文件路径为空。"
 #: top_speed_net/TopSpeed/Multiplayer/Application/VehiclePackages/Keep.cs
 msgid "Vehicle not saved"
 msgstr "车辆未保存"
+
+#: top_speed_net/TopSpeed/Core/Updates/Service.cs
+#, csharp-format
+msgid "Version {0} is available, but its download has not finished publishing yet. This usually clears within a few minutes. Please try again shortly."
+msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Lifecycle/Shortcuts.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/LobbyAndControls.cs

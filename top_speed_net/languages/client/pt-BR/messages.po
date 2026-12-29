@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: top_speed\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 23:07+0300\n"
-"PO-Revision-Date: 2026-12-14 10:33\n"
+"POT-Creation-Date: 2026-12-16 02:34-0500\n"
+"PO-Revision-Date: 2026-12-29 15:55\n"
 "Last-Translator: \n"
 "Language-Team: Portuguese, Brazilian\n"
 "Language: pt_BR\n"
@@ -4055,6 +4055,11 @@ msgstr "A tentativa de conexão falhou por um motivo desconhecido."
 msgid "The current race was stopped."
 msgstr "A corrida atual foi interrompida."
 
+#: top_speed_net/TopSpeed/Core/Updates/Service.cs
+#, csharp-format
+msgid "The download is incomplete. Expected {0} bytes but received {1}."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Game/Settings/Issues.cs
 msgid "The entire settings file could not be parsed. Defaults were loaded. Review this error before continuing."
 msgstr "Todo o arquivo de configurações não pôde ser analisado. Os padrões foram carregados. Revise este erro antes de continuar."
@@ -4627,11 +4632,6 @@ msgstr "Download da atualização completo."
 msgid "Update download failed."
 msgstr "Falha no download da atualização."
 
-#: top_speed_net/TopSpeed/Core/Updates/Service.cs
-#, csharp-format
-msgid "Update package '{0}' was not found in the latest release."
-msgstr "O pacote de atualização '{0}' não foi encontrado na última versão lançada."
-
 #: top_speed_net/TopSpeed/Game/Updates/Install.cs
 msgid "Update package invalid"
 msgstr "Pacote de atualização inválido"
@@ -4744,6 +4744,11 @@ msgstr "O caminho do arquivo do veículo está vazio."
 #: top_speed_net/TopSpeed/Multiplayer/Application/VehiclePackages/Keep.cs
 msgid "Vehicle not saved"
 msgstr "O Veículo não pode ser salvo"
+
+#: top_speed_net/TopSpeed/Core/Updates/Service.cs
+#, csharp-format
+msgid "Version {0} is available, but its download has not finished publishing yet. This usually clears within a few minutes. Please try again shortly."
+msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Lifecycle/Shortcuts.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/LobbyAndControls.cs

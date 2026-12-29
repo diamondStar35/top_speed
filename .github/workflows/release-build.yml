@@ -322,6 +322,7 @@ jobs:
             $zipName = "TopSpeed.Server-${{ matrix.server_tag }}-Release-v-$env:SERVER_VERSION.zip"
             if (Test-Path $zipName) { Remove-Item $zipName -Force }
             Compress-Archive -Path "TopSpeed.Server\bin\Publish\${{ matrix.publish_dir }}\*" -DestinationPath $zipName -CompressionLevel Optimal
+            python scripts/build/verify_docs.py --archive $zipName --prefix docs --require server-guide.html
           } else {
             throw "Unknown Windows matrix kind '$kind'."
           }
@@ -430,6 +431,7 @@ jobs:
               cd "TopSpeed.Server/bin/Publish/$publish_dir"
               zip -rq "$GITHUB_WORKSPACE/top_speed_net/$zip_name" .
             )
+            python scripts/build/verify_docs.py --archive "$zip_name" --prefix docs --require server-guide.html
           else
             echo "Unknown macOS matrix kind '$kind'." >&2
             exit 1
@@ -557,6 +559,7 @@ jobs:
               cd "TopSpeed.Server/bin/Publish/$publish_dir"
               zip -rq "$GITHUB_WORKSPACE/top_speed_net/$zip_name" .
             )
+            python scripts/build/verify_docs.py --archive "$zip_name" --prefix docs --require server-guide.html
           else
             echo "Unknown Linux matrix kind '$kind'." >&2
             exit 1

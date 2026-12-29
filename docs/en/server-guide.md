@@ -4,8 +4,9 @@ This guide is for anyone running a Top Speed server: getting it, starting it, le
 in, offering custom tracks and vehicles, installing it as a system service so it runs without
 anyone logged in, keeping it up to date, and its settings.
 
-Playing on a server, whether yours or anyone else's, is covered in the game guide
-(`game-guide.html`, beside this one): connecting, rooms, chat, the communicator and racing.
+Playing on a server, whether yours or anyone else's, is covered in the game guide,
+`game-guide.html` in the `docs` folder that comes with the game: connecting, rooms, chat, the
+communicator and racing.
 
 ## Why run a server
 
@@ -28,7 +29,8 @@ Server releases are on the project's releases page on GitHub
 are builds for Windows, macOS, Linux, Linux on ARM and ARM64, and Linux musl variants. Pick the
 one for the machine the server will run on.
 
-Unpack it into a folder of its own and keep its files together. The server writes its settings,
+Unpack it into a folder of its own and keep its files together. This guide is in it too, as
+`server-guide.html` in the `docs` folder. The server writes its settings,
 its updates and anything else it needs into that folder, so it must be somewhere you can write
 to, not a protected location such as Program Files.
 

@@ -114,6 +114,21 @@
     <Exec Command="chmod +x &quot;$(PublishDir)start-server.sh&quot;" Condition="Exists('$(PublishDir)start-server.sh')" />
   </Target>
 
+  <!--
+    The server guide ships in the server's own zip, so someone who downloads only the server has
+    it. It is rendered straight into the publish folder rather than into docs/, because the
+    game's build renders everything in docs/ and the two can run at once in a solution build.
+    Release CI checks the zip for it, since a machine without Python only gets a warning here.
+  -->
+  <Target Name="PublishServerGuide" AfterTargets="Publish" Condition="'$(PublishDir)' != '' and Exists('$(MSBuildThisFileDirectory)../../docs/render_docs.py')">
+    <PropertyGroup>
+      <_ServerGuideRenderer>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../docs/render_docs.py'))</_ServerGuideRenderer>
+      <_ServerGuideSource>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../docs/en/server-guide.md'))</_ServerGuideSource>
+      <_ServerGuideOutput>$([System.IO.Path]::Combine($([System.IO.Path]::GetFullPath('$(PublishDir)')), 'docs', 'server-guide.html'))</_ServerGuideOutput>
+    </PropertyGroup>
+    <Exec Command="python &quot;$(_ServerGuideRenderer)&quot; &quot;$(_ServerGuideSource)&quot; --output &quot;$(_ServerGuideOutput)&quot;" ContinueOnError="WarnAndContinue" />
+  </Target>
+
   <ItemGroup>
     <ServerTranslationPo Include="$(MSBuildThisFileDirectory)..\languages\server\**\messages.po" />
     <Content Include="..\languages\server\**\*">

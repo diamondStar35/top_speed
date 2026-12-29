@@ -16,7 +16,7 @@ namespace TopSpeed.Input.Devices.Keyboard.Backends.Eto
             if (eventSource == null)
                 throw new InvalidOperationException("Eto keyboard backend requires a keyboard event source.");
 
-            return new Device(eventSource);
+            return new Device(eventSource, MacArrowKeys.TryCreate());
         }
     }
 }

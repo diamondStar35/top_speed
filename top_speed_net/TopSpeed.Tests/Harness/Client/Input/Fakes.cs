@@ -23,9 +23,28 @@ internal static class InputHarness
         public event Action<InputKey>? KeyDown;
         public event Action<InputKey>? KeyUp;
 
+        public bool HasKeyboardFocus { get; set; } = true;
+
         public void RaiseKeyDown(InputKey key) => KeyDown?.Invoke(key);
 
         public void RaiseKeyUp(InputKey key) => KeyUp?.Invoke(key);
+    }
+
+    public sealed class FakeHardwareArrows : IHardwareKeys
+    {
+        private readonly HashSet<InputKey> _held = new();
+
+        public bool ScreenReaderKeysHeld { get; set; }
+
+        public void Hold(InputKey key) => _held.Add(key);
+
+        public void Release(InputKey key) => _held.Remove(key);
+
+        public bool TryRead(InputKey key, out bool down)
+        {
+            down = _held.Contains(key);
+            return key is InputKey.Up or InputKey.Down or InputKey.Left or InputKey.Right;
+        }
     }
 
     public sealed class FakeKeyboardDevice : IKeyboardDevice

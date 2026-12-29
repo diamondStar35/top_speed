@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: top_speed\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 23:07+0300\n"
-"PO-Revision-Date: 2026-12-14 10:33\n"
+"POT-Creation-Date: 2026-12-16 02:34-0500\n"
+"PO-Revision-Date: 2026-12-29 15:55\n"
 "Last-Translator: \n"
 "Language-Team: Vietnamese\n"
 "Language: vi_VN\n"
@@ -4055,6 +4055,11 @@ msgstr "Không rõ nguyên nhân khiến kết nối thất bại."
 msgid "The current race was stopped."
 msgstr "Cuộc đua hiện tại đã dừng."
 
+#: top_speed_net/TopSpeed/Core/Updates/Service.cs
+#, csharp-format
+msgid "The download is incomplete. Expected {0} bytes but received {1}."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Game/Settings/Issues.cs
 msgid "The entire settings file could not be parsed. Defaults were loaded. Review this error before continuing."
 msgstr "Toàn bộ file cài đặt không thể phân tích được. Đã tải cài đặt mặc định. Vui lòng xem qua lỗi này trước khi tiếp tục."
@@ -4627,11 +4632,6 @@ msgstr "Tải xuống bản cập nhật hoàn tất."
 msgid "Update download failed."
 msgstr "Tải xuống bản cập nhật thất bại."
 
-#: top_speed_net/TopSpeed/Core/Updates/Service.cs
-#, csharp-format
-msgid "Update package '{0}' was not found in the latest release."
-msgstr "Không tìm thấy gói cập nhật '{0}' trong bản phát hành mới nhất."
-
 #: top_speed_net/TopSpeed/Game/Updates/Install.cs
 msgid "Update package invalid"
 msgstr "Gói cập nhật không hợp lệ"
@@ -4744,6 +4744,11 @@ msgstr "Đường dẫn file xe bị trống."
 #: top_speed_net/TopSpeed/Multiplayer/Application/VehiclePackages/Keep.cs
 msgid "Vehicle not saved"
 msgstr "Xe chưa được lưu"
+
+#: top_speed_net/TopSpeed/Core/Updates/Service.cs
+#, csharp-format
+msgid "Version {0} is available, but its download has not finished publishing yet. This usually clears within a few minutes. Please try again shortly."
+msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Lifecycle/Shortcuts.cs
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Menu/LobbyAndControls.cs

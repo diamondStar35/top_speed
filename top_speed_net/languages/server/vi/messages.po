@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: top_speed\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 23:28+0200\n"
-"PO-Revision-Date: 2026-11-18 21:33\n"
+"POT-Creation-Date: 2026-12-29 05:46-0500\n"
+"PO-Revision-Date: 2026-12-29 15:55\n"
 "Last-Translator: \n"
 "Language-Team: Vietnamese\n"
 "Language: vi_VN\n"
@@ -16,6 +16,10 @@ msgstr ""
 "X-Crowdin-Language: vi\n"
 "X-Crowdin-File: /main/top_speed_net/languages/server/messages.pot\n"
 "X-Crowdin-File-ID: 13\n"
+
+#: top_speed_net/TopSpeed.Server/Program.Args.cs
+msgid "  --attach                Attach to the server running in this folder."
+msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Program.Args.cs
 msgid "  --log <levels>          Alias for --log-level."
@@ -42,6 +46,30 @@ msgid "  --port <number>         Server port (1-65535)."
 msgstr "  --port <number>         Cổng máy chủ (1-65535)."
 
 #: top_speed_net/TopSpeed.Server/Program.Args.cs
+msgid "  --service-install       Install this folder's server as a service."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Program.Args.cs
+msgid "  --service-restart       Stop it and start it again."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Program.Args.cs
+msgid "  --service-start         Start the installed service."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Program.Args.cs
+msgid "  --service-status        Say whether this folder is installed as a service."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Program.Args.cs
+msgid "  --service-stop          Stop the installed service."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Program.Args.cs
+msgid "  --service-uninstall     Remove it again. The folder is left alone."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Program.Args.cs
 msgid "  -h, --help              Show this help."
 msgstr "  -h, --help              Hiển thị trợ giúp này."
 
@@ -52,6 +80,34 @@ msgstr "  TopSpeed.Server [tùy chọn]"
 #: top_speed_net/TopSpeed.Server/Commands/Host.cs
 msgid "(empty)"
 msgstr "(trống)"
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "(off)"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/Menu.cs
+msgid "0. Back"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/Menu.cs
+msgid "1. Install"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/Menu.cs
+msgid "2. Uninstall"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/Menu.cs
+msgid "3. Start"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/Menu.cs
+msgid "4. Stop"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/Menu.cs
+msgid "5. Restart"
+msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Control.cs
 msgid "A multiplayer race is not currently active."
@@ -71,6 +127,24 @@ msgstr "Một người chơi"
 msgid "A race is already in progress."
 msgstr "Cuộc đua đang diễn ra rồi."
 
+#: top_speed_net/TopSpeed.Server/Control/Client.cs
+msgid "A server is already running from this folder under a different account, and this one is not allowed to control it. Use the account that started it."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/UnixManager.cs
+#: top_speed_net/TopSpeed.Server/Service/WindowsManager.cs
+msgid "A server is already running from this folder, so the service cannot start as well. Stop that server first, and then start the service."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/WindowsManager.cs
+msgid "A service for this folder is still being removed. Close the Services window if it is open, then try again."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/UnixManager.cs
+#: top_speed_net/TopSpeed.Server/Service/WindowsManager.cs
+msgid "A service is already installed for this folder."
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Network/Services/Race/Lifecycle.cs
 #, csharp-format
 msgid "All loadouts ready: room={0} \"{1}\", starting race."
@@ -83,6 +157,41 @@ msgstr "Tất cả người chơi đã sẵn sàng. Cuộc đua bắt đầu."
 #: top_speed_net/TopSpeed.Server/Commands/Host.cs
 msgid "Allow duplicate call signs"
 msgstr "Cho phép trùng biệt danh (call sign)"
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "An update check is already running. Try again in a moment."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Program.cs
+msgid "An update did not finish, so this folder may hold parts of two versions. Installing the update again will put it right."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Program.cs
+msgid "An update is being installed. Run the server again in a moment to attach to it."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Program.cs
+msgid "An update is being installed. The server will open again by itself when it is done."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Control/Client.cs
+#: top_speed_net/TopSpeed.Server/Control/Listener.cs
+msgid "Another instance is already attached to this server."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Program.cs
+msgid "Another server is already running from this folder. To control it, run the program again with no options."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Program.Args.cs
+#, csharp-format
+msgid "Attached to TopSpeed Server {0}, port {1}, update checking {2}."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Program.Args.cs
+#, csharp-format
+msgid "Attached to service {0}, port {1}, update checking {2}."
+msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Commands/Host.cs
 msgid "Available commands:"
@@ -147,6 +256,10 @@ msgstr "Chỉ có thể thêm bot trong chế độ đua với bot."
 msgid "Bots can only be removed in race-with-bots rooms."
 msgstr "Chỉ có thể xóa bot trong chế độ đua với bot."
 
+#: top_speed_net/TopSpeed.Server/Service/Commands.cs
+msgid "Cancelled. Nothing was changed."
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Bots.cs
 msgid "Cannot add bots while race setup or race is active."
 msgstr "Không thể thêm bot khi đang chuẩn bị hoặc đang đua."
@@ -180,10 +293,14 @@ msgid "Changes:"
 msgstr "Những thay đổi:"
 
 #: top_speed_net/TopSpeed.Server/Commands/Host.cs
-msgid "Check for updates on startup"
-msgstr "Kiểm tra cập nhật khi khởi động"
+msgid "Check for server updates. Add --force to stop waiting and act now."
+msgstr ""
 
-#: top_speed_net/TopSpeed.Server/Updates/Runner.cs
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "Checking for the update download now."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
 msgid "Checking for update..."
 msgstr "Đang kiểm tra cập nhật..."
 
@@ -194,6 +311,14 @@ msgstr "Chọn kiến trúc máy chủ:"
 #: top_speed_net/TopSpeed.Server/Commands/Host.cs
 msgid "Choose server language:"
 msgstr "Chọn ngôn ngữ máy chủ:"
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "Choose when the server checks for updates:"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "Choose which levels are logged. Error, warning and info is the default; debug adds detail meant for diagnosing problems."
+msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Commands/Host.cs
 #, csharp-format
@@ -263,10 +388,37 @@ msgstr "Thiết lập kết nối đã quá thời gian trước khi xác thực
 msgid "Connection suspended for reconnect: player={0}, endpoint={1}, room={2}, reason={3}."
 msgstr "Kết nối bị tạm dừng để chờ kết nối lại: người_chơi={0}, điểm_cuối={1}, phòng={2}, lý_do={3}."
 
+#: top_speed_net/TopSpeed.Server/Control/Listener.cs
+#, csharp-format
+msgid "Control connection failed: {0}"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Control/Listener.cs
+msgid "Control session attached to server."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Control/Listener.cs
+msgid "Control session detached from server."
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Updates/Runner.cs
 #, csharp-format
 msgid "Could not launch updater: {0}"
 msgstr "Không thể chạy trình cập nhật: {0}"
+
+#: top_speed_net/TopSpeed.Server/Program.Runtime.cs
+#, csharp-format
+msgid "Could not listen for {0}: {1}"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Program.cs
+#, csharp-format
+msgid "Could not open the log file {0}: {1}. The server will run without one."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Control/Client.cs
+msgid "Could not reach the server running from this folder."
+msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Packages/CatalogState.cs
 #: top_speed_net/TopSpeed.Shared/Protocol/TrackPackages/Build/Identity.cs
@@ -420,6 +572,10 @@ msgid "English (Original)"
 msgstr "Tiếng Anh (Bản gốc)"
 
 #: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "Enter a log file name or path, or leave blank to turn logging off:"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
 msgid "Enter discovery port (1-65535):"
 msgstr "Nhập cổng discovery (1-65535):"
 
@@ -438,6 +594,7 @@ msgid "Enter message of the day (max {0} chars, empty clears value):"
 msgstr "Nhập lời nhắn của ngày (tối đa {0} ký tự, để trống để xóa):"
 
 #: top_speed_net/TopSpeed.Server/Commands/Input.cs
+#: top_speed_net/TopSpeed.Server/Service/Menu.cs
 msgid "Enter option number:"
 msgstr "Nhập số của tùy chọn:"
 
@@ -537,6 +694,44 @@ msgstr "Bỏ qua lệnh chưa qua giao thức từ {0}: {1}."
 msgid "Ignoring unknown packet command {0} from {1}."
 msgstr "Bỏ qua lệnh gói tin không xác định {0} từ {1}."
 
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+#, csharp-format
+msgid "Install or control this server as a system service. To skip the menu, add one of these words: {0}."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/Commands.cs
+#, csharp-format
+msgid "Installed as \"{0}\" and running. Starts with the machine: {1}."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/Commands.cs
+#, csharp-format
+msgid "Installed as \"{0}\" and stopped. Starts with the machine: {1}."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/WindowsManager.cs
+#, csharp-format
+msgid "Installed as service \"{0}\", running as {1}."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/UnixManager.cs
+#, csharp-format
+msgid "Installed the service {0}, running as {1}. It starts with the machine."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Updates/Scheduler.cs
+#, csharp-format
+msgid "Installing server update {0}. The server is shutting down to apply it."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "Installing the update now. Connected players will be disconnected."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Updates/Runner.cs
+msgid "Installing the update. This window comes back with the new server when it is done."
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Program.Args.cs
 msgid "Invalid --max-players value. Using configured max players."
 msgstr "Giá trị --max-players không hợp lệ. Đang dùng cấu hình số người chơi tối đa hiện tại."
@@ -565,10 +760,6 @@ msgstr "Lệnh \"{0}\" không hợp lệ. Gõ \"help\" để xem danh sách lệ
 msgid "Invalid input. Enter a valid number."
 msgstr "Đầu vào không hợp lệ. Hãy nhập một số hợp lệ."
 
-#: top_speed_net/TopSpeed.Server/Updates/Runner.cs
-msgid "Invalid input. Enter y or n."
-msgstr "Đầu vào không hợp lệ. Hãy nhập y hoặc n."
-
 #: top_speed_net/TopSpeed.Shared/Vehicles/Parsing/Build/Policy/PolicyValidation.cs
 #, csharp-format
 msgid "Invalid key '{0}'. Source gear must be within 1..{1}."
@@ -589,8 +780,14 @@ msgid "Invalid numeric value '{0}' for key '{1}'."
 msgstr "Giá trị số không hợp lệ '{0}' cho khóa '{1}'."
 
 #: top_speed_net/TopSpeed.Server/Commands/Input.cs
+#: top_speed_net/TopSpeed.Server/Service/Menu.cs
 msgid "Invalid option number."
 msgstr "Số tùy chọn không hợp lệ."
+
+#: top_speed_net/TopSpeed.Server/Program.cs
+#, csharp-format
+msgid "Invalid option: {0}"
+msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Data/Tracks/Parser/Rules.cs
 #, csharp-format
@@ -822,6 +1019,14 @@ msgstr "Transport LiteNetLib đang lắng nghe trên {0}."
 msgid "LiteNetLib transport stopped."
 msgstr "Transport LiteNetLib đã dừng."
 
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "Log file"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "Log level"
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Program.cs
 #, csharp-format
 msgid "Logging enabled. Levels: {0}. File: {1}."
@@ -830,10 +1035,6 @@ msgstr "Đã bật ghi nhật ký. Cấp độ: {0}. File: {1}."
 #: top_speed_net/TopSpeed.Shared/Data/Tracks/Parser/Validate.cs
 msgid "Malformed line. Expected '[section]' or 'key = value'."
 msgstr "Dòng bị lỗi định dạng. Cần dạng '[section]' hoặc 'key = value'."
-
-#: top_speed_net/TopSpeed.Server/Commands/Host.cs
-msgid "Manually check for server updates."
-msgstr "Kiểm tra cập nhật máy chủ thủ công."
 
 #: top_speed_net/TopSpeed.Server/Commands/Host.cs
 msgid "Max players"
@@ -920,10 +1121,31 @@ msgstr "Không có thay đổi nào được liệt kê cho bản cập nhật n
 msgid "No languages are available."
 msgstr "Không có ngôn ngữ nào khả dụng."
 
+#: top_speed_net/TopSpeed.Server/Program.cs
+msgid "No server is running from this folder."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/UnixManager.cs
+#: top_speed_net/TopSpeed.Server/Service/WindowsManager.cs
+msgid "No service is installed for this folder."
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Host/GameStart.cs
 #, csharp-format
 msgid "Not enough players. {0} required to start."
 msgstr "Không đủ người chơi. Cần ít nhất {0} người để bắt đầu."
+
+#: top_speed_net/TopSpeed.Server/Service/Commands.cs
+msgid "Not installed as a service."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "Note that if this runs as a service on Windows it cannot log outside the server folder. A name or relative path goes next to the server program; an absolute path is used as written."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/Commands.cs
+msgid "On Linux the server can only be a service where the system uses systemd, and this one does not."
+msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Host/Rules.cs
 msgid "One-on-one rooms always allow a maximum of 2 players."
@@ -982,9 +1204,18 @@ msgstr "Chuyển đổi trạng thái người chơi: phòng={0}, người_chơi
 msgid "Player {0}"
 msgstr "Người chơi {0}"
 
+#: top_speed_net/TopSpeed.Server/Service/Menu.cs
+#, csharp-format
+msgid "Players connected: {0}. They will be disconnected until the service comes online. Proceed? (y/n)"
+msgstr ""
+
 #: top_speed_net/TopSpeed.Shared/Vehicles/Catalog/Data.cs
 msgid "Porsche 911 GT3 RS"
 msgstr "Porsche 911 GT3 RS"
+
+#: top_speed_net/TopSpeed.Server/Control/WindowsReattach.cs
+msgid "Press Enter to close this window."
+msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Data/Tracks/Parser/Validate.cs
 #, csharp-format
@@ -1112,6 +1343,11 @@ msgstr "Cuộc đua đã dừng: phòng={0} \"{1}\", kết_quả={2}."
 msgid "Random room track selected: room={0} \"{1}\", track={2}."
 msgstr ""
 
+#: top_speed_net/TopSpeed.Server/Program.Runtime.cs
+#, csharp-format
+msgid "Received {0}. Shutting down."
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Network/Services/Session/Messages.cs
 msgid "Reconnect denied because the remote IP does not match the original session."
 msgstr "Kết nối lại bị từ chối vì IP từ xa không khớp với phiên ban đầu."
@@ -1133,6 +1369,20 @@ msgstr "Từ chối kết nối từ {0}: máy chủ đã đầy."
 #, csharp-format
 msgid "Removed bot {0}."
 msgstr "Đã xóa bot {0}."
+
+#: top_speed_net/TopSpeed.Server/Service/WindowsManager.cs
+#, csharp-format
+msgid "Removed service \"{0}\"."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/UnixManager.cs
+#, csharp-format
+msgid "Removed the service {0}. The server folder was left alone."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "Restart required for this change."
+msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Network/Services/Session/Recovery.cs
 #, csharp-format
@@ -1188,6 +1438,10 @@ msgstr "Từ chối xóa bot trong phòng: phòng={0}, người_chơi={1}, đã_
 #, csharp-format
 msgid "Room track change denied: room={0}, player={1}, raceStarted={2}, preparing={3}."
 msgstr "Từ chối đổi đường đua: phòng={0}, người_chơi={1}, đã_bắt_đầu={2}, đang_chuẩn_bị={3}."
+
+#: top_speed_net/TopSpeed.Server/Program.Args.cs
+msgid "Running as a service:"
+msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Data/Tracks/Parser/Validate.cs
 #, csharp-format
@@ -1270,7 +1524,7 @@ msgstr "Giao diện dòng lệnh máy chủ đã sẵn sàng. Gõ \"help\" để
 msgid "Server configuration: port={0}, discoveryPort={1}, maxPlayers={2}, features.custom_tracks={3}, features.custom_vehicles={4}, features.text_chat={5}, features.voice_chat={6}, moderation.maxNameLength={7}, moderation.blockRepeatedLettersInName={8}, moderation.allowDuplicateNames={9}."
 msgstr "Cấu hình máy chủ: cổng={0}, cổng_phát_hiện={1}, số_người_chơi_tối_đa={2}, tính_năng.đường_đua_tùy_chỉnh={3}, tính_năng.xe_tùy_chỉnh={4}, tính_năng.trò_chuyện_văn_bản={5}, tính_năng.trò_chuyện_giọng_nói={6}, quản_trị.độ_dài_tên_tối_đa={7}, quản_trị.chặn_ký_tự_lặp={8}, quản_trị.cho_phép_trùng_tên={9}."
 
-#: top_speed_net/TopSpeed.Server/Updates/Runner.cs
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
 msgid "Server is up-to-date."
 msgstr "Máy chủ đã ở phiên bản mới nhất."
 
@@ -1315,7 +1569,7 @@ msgstr "Máy chủ đã khởi động. Nhấn Ctrl+C để dừng."
 msgid "Server stopped."
 msgstr "Máy chủ đã dừng."
 
-#: top_speed_net/TopSpeed.Server/Updates/Runner.cs
+#: top_speed_net/TopSpeed.Server/Updates/Scheduler.cs
 #, csharp-format
 msgid "Server update check failed: {0}"
 msgstr "Lỗi kiểm tra cập nhật máy chủ: {0}"
@@ -1330,6 +1584,10 @@ msgstr "Lỗi tải cập nhật máy chủ: {0}"
 msgid "Server version: {0}"
 msgstr "Phiên bản máy chủ: {0}"
 
+#: top_speed_net/TopSpeed.Server/Service/Menu.cs
+msgid "Service:"
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Commands/Host.cs
 msgid "Show available server commands."
 msgstr "Hiển thị các lệnh máy chủ khả dụng."
@@ -1337,6 +1595,10 @@ msgstr "Hiển thị các lệnh máy chủ khả dụng."
 #: top_speed_net/TopSpeed.Server/Commands/Host.cs
 msgid "Shutdown the server."
 msgstr "Tắt máy chủ."
+
+#: top_speed_net/TopSpeed.Server/Service/Menu.cs
+msgid "Shutting down this interactive server."
+msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Packages/LocalPackages.cs
 #, csharp-format
@@ -1387,13 +1649,9 @@ msgstr "Danh sách âm thanh cho '{0}' không được để trống."
 msgid "Standard input is no longer available. Server commands are disabled."
 msgstr "Đầu vào tiêu chuẩn không còn khả dụng. Đã tắt các lệnh máy chủ."
 
-#: top_speed_net/TopSpeed.Server/Commands/Host.cs
-msgid "Standard input is not available. Server commands are disabled."
-msgstr "Đầu vào tiêu chuẩn không khả dụng. Đã tắt các lệnh máy chủ."
-
-#: top_speed_net/TopSpeed.Server/Updates/Runner.cs
-msgid "Standard input is not available. Update download was skipped."
-msgstr "Đầu vào tiêu chuẩn không khả dụng. Đã bỏ qua việc tải cập nhật."
+#: top_speed_net/TopSpeed.Server/Service/WindowsManager.cs
+msgid "Starting and stopping it will need administrator rights, because this account could not grant them here."
+msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Network/Services/Race/Lifecycle.cs
 #, csharp-format
@@ -1408,6 +1666,10 @@ msgstr "Trò chuyện văn bản"
 msgid "Text chat is disabled on this server."
 msgstr "Trò chuyện văn bản bị tắt trên máy chủ này."
 
+#: top_speed_net/TopSpeed.Server/Service/Commands.cs
+msgid "That did not finish."
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Control.cs
 msgid "The current game is already paused."
 msgstr "Game hiện tại đã được tạm dừng rồi."
@@ -1415,6 +1677,15 @@ msgstr "Game hiện tại đã được tạm dừng rồi."
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Control.cs
 msgid "The current game is not paused."
 msgstr "Game hiện tại không bị tạm dừng."
+
+#: top_speed_net/TopSpeed.Server/Updates/Service.cs
+#, csharp-format
+msgid "The download is incomplete. Expected {0} bytes but received {1}."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Updates/Scheduler.cs
+msgid "The pending update is no longer offered and has been dropped."
+msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Protocol/TrackPackages/Build/Errors.cs
 msgid "The selected custom track is invalid."
@@ -1424,11 +1695,93 @@ msgstr "Đường đua tùy chỉnh đã chọn không hợp lệ."
 msgid "The server closed the connection."
 msgstr "Máy chủ đã đóng kết nối."
 
+#: top_speed_net/TopSpeed.Server/Service/UnixManager.cs
+msgid "The server folder belongs to an account that does not exist on this computer, so there is no account for the service to run as. Change the owner of the folder to the account that should run the server, then try again."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/Menu.cs
+msgid "The server has not finished stopping, so the service was not started."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Control/Client.cs
+msgid "The server has stopped, so this instance is no longer attached to anything."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Program.cs
+msgid "The server is shutting down to install an update."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Control/Client.cs
+#: top_speed_net/TopSpeed.Server/Control/Reattach.cs
+msgid "The server is updating. Run the program again once it is back."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Control/Reattach.cs
+#: top_speed_net/TopSpeed.Server/Control/WindowsReattach.cs
+msgid "The server is updating. This window will attach to it again when it is back."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/WindowsManager.cs
+#, csharp-format
+msgid "The server program was not found at {0}."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/Commands.cs
+msgid "The server shouldn't be run with sudo. As root, it would leave files in this folder that your own account cannot replace when the server updates."
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Commands/Host.cs
 #: top_speed_net/TopSpeed.Server/Network/Runtime/Admin.cs
 #: top_speed_net/TopSpeed.Server/Network/Services/Session/Messages.cs
 msgid "The server will be shut down immediately by the host."
 msgstr "Máy chủ sẽ bị tắt ngay lập tức bởi chủ phòng."
+
+#: top_speed_net/TopSpeed.Server/Service/WindowsManager.cs
+msgid "The service did not finish starting. Check the server log in its folder."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/WindowsManager.cs
+msgid "The service did not stop in time."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/Menu.cs
+msgid "The service failed to start and is unavailable to attach. No server is running now. Try running the server again."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/Commands.cs
+msgid "The service has been removed."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/UnixManager.cs
+#: top_speed_net/TopSpeed.Server/Service/WindowsManager.cs
+msgid "The service is already running."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/WindowsManager.cs
+msgid "The service is already stopped."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/Menu.cs
+msgid "The service is running, but this instance could not attach to it. Run the server program from this folder again to retry."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/UnixManager.cs
+#: top_speed_net/TopSpeed.Server/Service/WindowsManager.cs
+msgid "The service is running."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/UnixManager.cs
+#: top_speed_net/TopSpeed.Server/Service/WindowsManager.cs
+msgid "The service is stopped."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/WindowsManager.cs
+msgid "The service was installed, but this account could not give it write access to the server folder. The service will not be able to save settings or updates until that is granted."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Updates/Handoff.cs
+msgid "The update could not be started, so nothing was changed. Run the server again, then type \"update\" to try again."
+msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Updates/Service.cs
 msgid "The update info file could not be read."
@@ -1463,11 +1816,39 @@ msgstr "Phòng đua này hiện đang diễn ra trận đấu."
 msgid "This game room is unavailable because it is full."
 msgstr "Phòng đua này không khả dụng vì đã đầy."
 
+#: top_speed_net/TopSpeed.Server/Service/Commands.cs
+msgid "This needs administrator rights."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/Commands.cs
+#, csharp-format
+msgid "This needs root. Run:\n"
+"{0}"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Control/Listener.cs
+msgid "This server already has a running instance in another interactive console window. Use that window to control it."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Service/UnixManager.cs
+#: top_speed_net/TopSpeed.Server/Service/WindowsManager.cs
+#, csharp-format
+msgid "This server cannot be installed as a service from {0}. The server updates itself in place, so it must run from a folder it can write to, and giving a service write access inside a protected location would let anything that can write there run as that service later. Move the server folder somewhere else, such as a folder you created yourself, and install it from there."
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Network/Services/Session/Messages.cs
 #: top_speed_net/TopSpeed.Server/Network/Services/Session/Packets/Core.cs
 #: top_speed_net/TopSpeed.Server/Network/Services/Session/Recovery.cs
 msgid "This server is full."
 msgstr "Máy chủ này đã đầy."
+
+#: top_speed_net/TopSpeed.Server/Service/Menu.cs
+msgid "This server is still running. The service was not started."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "To update once no players are connected, type \"update\". To update immediately, type \"update --force\"."
+msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Vehicles/Parsing/Core/Load/Sections.cs
 #, csharp-format
@@ -1477,6 +1858,11 @@ msgstr "Khóa cấp cao nhất '{0}' không được hỗ trợ."
 #: top_speed_net/TopSpeed.Server/Network/Runtime/Lifecycle.cs
 msgid "TopSpeed Server"
 msgstr "Máy chủ TopSpeed"
+
+#: top_speed_net/TopSpeed.Server/Service/Identity.cs
+#, csharp-format
+msgid "TopSpeed Server ({0})"
+msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Program.cs
 msgid "TopSpeed Server starting."
@@ -1489,6 +1875,11 @@ msgstr "Máy chủ TopSpeed đang khởi động..."
 #: top_speed_net/TopSpeed.Server/Program.cs
 msgid "TopSpeed Server stopped."
 msgstr "Máy chủ TopSpeed đã dừng."
+
+#: top_speed_net/TopSpeed.Server/Service/Identity.cs
+#, csharp-format
+msgid "TopSpeed multiplayer race server located at {0}."
+msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Program.Args.cs
 msgid "TopSpeed.Server usage:"
@@ -1601,6 +1992,11 @@ msgstr "Không thể lưu trữ gói đường đua trên máy chủ."
 msgid "Unknown key '{0}' in section [{1}]."
 msgstr "Khóa không rõ '{0}' trong phần [{1}]."
 
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+#, csharp-format
+msgid "Unknown option \"{0}\". The only option is --force."
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Network/Services/Room/Control.cs
 msgid "Unknown race control request."
 msgstr "Yêu cầu điều khiển cuộc đua không xác định."
@@ -1659,7 +2055,7 @@ msgstr "Loại hộp số không được hỗ trợ '{0}' trong supported_types
 msgid "Unsupported transmission type '{0}'. Valid values: atc, cvt, dct, manual."
 msgstr "Loại hộp số không được hỗ trợ '{0}'. Các giá trị hợp lệ: atc, cvt, dct, manual."
 
-#: top_speed_net/TopSpeed.Server/Updates/Runner.cs
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
 msgid "Update check failed."
 msgstr "Kiểm tra cập nhật thất bại."
 
@@ -1668,14 +2064,38 @@ msgstr "Kiểm tra cập nhật thất bại."
 msgid "Update check failed: {0}"
 msgstr "Kiểm tra cập nhật thất bại: {0}"
 
+#: top_speed_net/TopSpeed.Server/Updates/Scheduler.cs
+#, csharp-format
+msgid "Update check finished: {0}. Version: {1}."
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Updates/Service.cs
 msgid "Update check timed out."
 msgstr "Kiểm tra cập nhật quá thời gian chờ."
 
-#: top_speed_net/TopSpeed.Server/Updates/Service.cs
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "Update checking"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Updates/Scheduler.cs
 #, csharp-format
-msgid "Update package '{0}' was not found in the latest release."
-msgstr "Không tìm thấy gói cập nhật '{0}' trong bản phát hành mới nhất."
+msgid "Update failed. The download for version {0} is still not available after {1} attempts. This can happen if that build did not finish. Type \"update\" to try again."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Updates/Scheduler.cs
+#, csharp-format
+msgid "Update scheduler failed: {0}"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+#, csharp-format
+msgid "Update {0} is scheduled and will be tried again within the hour. Type \"update --force\" to install it now."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+#, csharp-format
+msgid "Update {0} is scheduled and will install once no players are connected. Players connected: {1}. Type \"update --force\" to install it now."
+msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Updates/Runner.cs
 #, csharp-format
@@ -1708,6 +2128,46 @@ msgstr "Không tìm thấy tệp xe: {0}"
 #: top_speed_net/TopSpeed.Shared/Vehicles/Parsing/Core/Load/File.cs
 msgid "Vehicle file path is empty."
 msgstr "Đường dẫn tệp xe bị trống."
+
+#: top_speed_net/TopSpeed.Server/Updates/Scheduler.cs
+#, csharp-format
+msgid "Version {0} could not be installed because it is no longer offered. Version {1} is available instead. Type \"update\" to see what has changed."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Updates/Scheduler.cs
+#, csharp-format
+msgid "Version {0} is announced, but its download has not been published yet. This is normal for a short time after a release. Trying again in {1} minutes. Attempt {2} of {3}."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Updates/Scheduler.cs
+#, csharp-format
+msgid "Version {0} is available and will be installed once no players are connected."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Updates/Scheduler.cs
+#, csharp-format
+msgid "Version {0} is available. Type \"update\" to see what has changed."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Updates/Scheduler.cs
+#, csharp-format
+msgid "Version {0} is no longer offered. Installing version {1} instead."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+#, csharp-format
+msgid "Version {0} is waiting for its download to be published. The next check is in about {1} minutes. Type \"update --force\" to check now."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Updates/Scheduler.cs
+#, csharp-format
+msgid "Version {0} was installed here moments ago, so the next update check waits for the daily one."
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Updates/Scheduler.cs
+#, csharp-format
+msgid "Version {0} was installed here, but this server is still version {1}. To prevent infinite download looping, it will not be installed again. Type \"update --force\" to try it anyway."
+msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Commands/Host.cs
 msgid "Voice chat"
@@ -1746,9 +2206,9 @@ msgstr "Khóa thời tiết '{0}' phải là số dương."
 msgid "Weather transition seconds must be finite and non-negative."
 msgstr "Số giây chuyển thời tiết phải là số hữu hạn và không âm."
 
-#: top_speed_net/TopSpeed.Server/Updates/Runner.cs
-msgid "Would you like to download the update? (y/n)"
-msgstr "Bạn có muốn tải bản cập nhật không? (y/n)"
+#: top_speed_net/TopSpeed.Server/Control/WindowsReattach.cs
+msgid "When the update is done, the server will start again in this window."
+msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Vehicles/Catalog/Data.cs
 msgid "Yamaha YZF-R1"
@@ -1831,14 +2291,14 @@ msgstr "[TrackLoader] Không thể tải '{0}':"
 msgid "[room]: {0} says: {1}"
 msgstr "[phòng]: {0} nói: {1}"
 
-#: top_speed_net/TopSpeed.Server/Program.Args.cs
-msgid "all"
-msgstr "all"
-
 #: top_speed_net/TopSpeed.Server/Network/Runtime/Admin.cs
 #, csharp-format
 msgid "authoritative players={0}, rooms={1}, stale_epoch_drops={2}, replay_gaps={3}, epoch_rejects={4}, heartbeat_suspicions={5}, start_blocked_insufficient_active={6}, start_blocked_missing_ready={7}, start_blocked_track_not_ready={8}, transport_network_errors={9}, transport_latency_last_ms={10}, transport_latency_avg_ms={11}, transport_latency_max_ms={12}, transport_peer_address_changes={13}"
 msgstr "người_chơi_xác_thực={0}, phòng={1}, loại_bỏ_kỳ_cũ={2}, khoảng_trống_phát_lại={3}, từ_chối_kỳ={4}, nghi_ngờ_heartbeat={5}, chặn_bắt_đầu_do_thiếu_người_hoạt_động={6}, chặn_bắt_đầu_do_thiếu_sẵn_sàng={7}, chặn_bắt_đầu_do_đường_đua_chưa_sẵn_sàng={8}, lỗi_mạng_vận_chuyển={9}, độ_trễ_mới_nhất_ms={10}, độ_trễ_trung_bình_ms={11}, độ_trễ_tối_đa_ms={12}, thay_đổi_địa_chỉ_peer={13}"
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "auto: install updates silently without confirmation as soon as no players are connected"
+msgstr ""
 
 #: top_speed_net/TopSpeed.Shared/Vehicles/Parsing/Build/Policy/PolicyValidation.cs
 msgid "auto_downshift_rpm must be 0 or between idle_rpm and rev_limiter."
@@ -1860,10 +2320,6 @@ msgstr "đường đua tùy chỉnh"
 msgid "custom vehicles"
 msgstr "xe tùy chỉnh"
 
-#: top_speed_net/TopSpeed.Server/Program.Args.cs
-msgid "debug"
-msgstr "debug"
-
 #: top_speed_net/TopSpeed.Server/Network/Services/Race/Bots/Setup.cs
 msgid "easy"
 msgstr "dễ"
@@ -1876,10 +2332,6 @@ msgstr "end_area không được để trống."
 #, csharp-format
 msgid "engine_displacement_l must be between {0} and {1} liters."
 msgstr "engine_displacement_l phải nằm trong khoảng từ {0} đến {1} lít."
-
-#: top_speed_net/TopSpeed.Server/Program.Args.cs
-msgid "error"
-msgstr "error"
 
 #: top_speed_net/TopSpeed.Shared/Vehicles/Parsing/Build/Parse/Powertrain.cs
 #, csharp-format
@@ -1907,10 +2359,6 @@ msgstr "khó"
 #: top_speed_net/TopSpeed.Shared/Vehicles/Parsing/Build/Validation/Core.cs
 msgid "high_speed_steer_full_kph must be greater than high_speed_steer_start_kph."
 msgstr "high_speed_steer_full_kph phải lớn hơn high_speed_steer_start_kph."
-
-#: top_speed_net/TopSpeed.Server/Program.Args.cs
-msgid "info"
-msgstr "info"
 
 #: top_speed_net/TopSpeed.Shared/Vehicles/Parsing/Build/Transmission/Modes.cs
 msgid "launch_coupling_max must be greater than or equal to launch_coupling_min in [transmission_atc]."
@@ -1944,9 +2392,13 @@ msgstr "min_coupled_rise_full_rpm_per_s phải lớn hơn hoặc bằng min_coup
 msgid "multiple"
 msgstr "nhiều"
 
+#: top_speed_net/TopSpeed.Server/Service/Commands.cs
+msgid "no"
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Network/Services/Session/Lifecycle.cs
-#: top_speed_net/TopSpeed.Server/Program.Args.cs
 #: top_speed_net/TopSpeed.Server/Program.cs
+#: top_speed_net/TopSpeed.Server/Updates/Scheduler.cs
 msgid "none"
 msgstr "không có"
 
@@ -1954,9 +2406,17 @@ msgstr "không có"
 msgid "normal"
 msgstr "bình thường"
 
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "notify: write a message to console when an update is available"
+msgstr ""
+
 #: top_speed_net/TopSpeed.Server/Commands/Input.cs
 msgid "off"
 msgstr "tắt"
+
+#: top_speed_net/TopSpeed.Server/Commands/Host.cs
+msgid "off: never check"
+msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Commands/Input.cs
 msgid "on"
@@ -2033,9 +2493,9 @@ msgstr "top_speed_gear phải nằm trong khoảng 1..{0}."
 msgid "unknown"
 msgstr "không rõ"
 
-#: top_speed_net/TopSpeed.Server/Program.Args.cs
-msgid "warning"
-msgstr "warning"
+#: top_speed_net/TopSpeed.Server/Service/Commands.cs
+msgid "yes"
+msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Updates/Runner.cs
 #, csharp-format
@@ -2152,6 +2612,16 @@ msgstr "{0} nói: {1}"
 #, csharp-format
 msgid "{0} stopped the current game."
 msgstr "{0} đã dừng cuộc đua hiện tại."
+
+#: top_speed_net/TopSpeed.Server/Program.cs
+#, csharp-format
+msgid "{0}, port {1}"
+msgstr ""
+
+#: top_speed_net/TopSpeed.Server/Control/Client.cs
+#, csharp-format
+msgid "{0}, port {1}, attached"
+msgstr ""
 
 #: top_speed_net/TopSpeed.Server/Commands/Host.cs
 #, csharp-format

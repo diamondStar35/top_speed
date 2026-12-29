@@ -635,7 +635,7 @@ All server releases can be found on the GitHub page [here](https://github.com/di
 
 Run the server from its own folder and keep its files together. On first startup, it creates the settings file it needs. After that, you can close the server, edit settings if needed, and start it again. The important settings are the server port, discovery port, maximum connected players, language, and message of the day.
 
-This section covers hosting. The separate server guide, "Running the server", in the "docs" folder that ships with the game, covers the rest: starting the server from a file manager, attaching a console to a server that is already running, installing it as a system service so it starts with the machine, how updates work, logging, and every setting.
+There is also a separate Server Guide, `server-guide.html` in the "docs" folder that ships with the game. It goes further into what this section covers, and adds starting the server from a file manager, attaching a console to a server that is already running, installing it as a system service so it starts with the machine, how updates work, logging, and every setting.
 
 The default gameplay port is 28630. This is the port clients use when they connect to the server. The default discovery port is 28631. This is used for local network discovery, so clients on the same LAN can find the server without typing the address manually. Discovery is useful at home or on a private network, but it is not the main connection method for an internet server.
 
@@ -993,9 +993,9 @@ Motion steering uses the phone's orientation. Hold the phone the way you natural
 If the car drifts when the phone feels centered, recalibrate or disable motion steering and use gesture steering. Some phones have better motion sensors than others. The game prefers Game Rotation Vector, then falls back to less ideal sensors if needed.
 
 ### Dedicated server has no command prompt
-The server command interface needs standard input. If the server is running as a background service, inside a restricted host, or with input detached, commands may be disabled.
+The server command interface needs standard input. If the server is running as a background service, inside a restricted host, or with input detached, it has no console of its own to type them in.
 
-When commands are unavailable, administer the server through settings files, logs, and controlled restarts. If you need live commands, run the server in a normal interactive console.
+You can still give it commands. Run the server program again from the same folder, with no options, and it attaches to the server that is already running instead of starting a second one. Type `exit` to close that window and leave the server running. If you cannot attach, administer the server through settings files, logs, and controlled restarts.
 
 ### Port checklist
 The default gameplay port is 28630. The default LAN discovery port is 28631.

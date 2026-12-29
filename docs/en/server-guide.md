@@ -1,33 +1,36 @@
-# Running the server
+# Top Speed Remake: Server Guide
 
-This page covers starting the dedicated server, using its console, installing it as a system
-service so it runs without anyone logged in, keeping it up to date, and its settings. Hosting
-itself (ports, playing over a local network or the internet, feature flags and custom tracks)
-is covered in the Dedicated Server Guide section of the game guide.
+This guide is for anyone running a Top Speed server: getting it, starting it, letting players
+in, offering custom tracks and vehicles, installing it as a system service so it runs without
+anyone logged in, keeping it up to date, and its settings.
 
-## Starting it
+Playing on a server, whether yours or anyone else's, is covered in the game guide
+(`game-guide.html`, beside this one): connecting, rooms, chat, the communicator and racing.
 
-Run `TopSpeed.Server`. It creates `settings.json` beside itself on the first run and starts
-listening straight away.
+## Why run a server
 
-From a terminal that is `./TopSpeed.Server` on Linux and macOS, or `TopSpeed.Server` in a
-command prompt on Windows. Starting it from a file manager instead differs by platform:
+The server is a separate program from the game. Players connect to it with the game, create
+and join rooms, chat and race through it, but the server itself does not drive a vehicle or
+play.
 
-| | Start from the file manager with |
-| --- | --- |
-| Windows | `TopSpeed.Server.exe` itself. It opens its own console window. |
-| macOS | `Start Server.command`, which Finder opens in Terminal. |
-| Linux | `start-server.sh`, choosing **Run in Terminal** when the file manager asks. |
+Keeping it separate means a session does not depend on one player's game staying open. For a
+public server, planned events, or anything that should stay available for a long time, it can
+run on a machine nobody is playing on, and it can be restarted or updated on a schedule that
+suits the people using it.
 
-On macOS and Linux, opening `TopSpeed.Server` itself from the file manager does not give you
-a window. macOS reads the dot in its name as a file extension and says nothing can open it. A
-Linux desktop runs it, but with no terminal attached, so the server starts in the background
-with nothing to show: it is running and serving players, and the way to reach it is to open a
-terminal in that folder and run `./TopSpeed.Server` again, which attaches to it (see
-"Attaching a second window"). Choosing plain **Run** rather than **Run in Terminal** for
-`start-server.sh` does the same.
+You do not need a server of your own to play online. Anyone can join an existing one, and the
+game guide lists some run by community members.
 
-The console prints what the server is doing and takes commands. Type `help` for the list.
+## Getting the server
+
+Server releases are on the project's releases page on GitHub
+[here](https://github.com/diamondStar35/top_speed/releases/latest), alongside the game. There
+are builds for Windows, macOS, Linux, Linux on ARM and ARM64, and Linux musl variants. Pick the
+one for the machine the server will run on.
+
+Unpack it into a folder of its own and keep its files together. The server writes its settings,
+its updates and anything else it needs into that folder, so it must be somewhere you can write
+to, not a protected location such as Program Files.
 
 ### Getting it onto a Mac
 
@@ -53,25 +56,58 @@ Either way it is a first-install chore only. The server's own updates are downlo
 unpacked by the server, which applies no mark, so a server that has been set up once stays
 runnable through every update after it.
 
+## Starting it
+
+Run `TopSpeed.Server`. It creates `settings.json` beside itself on the first run and starts
+listening straight away.
+
+From a terminal that is `./TopSpeed.Server` on Linux and macOS, or `TopSpeed.Server` in a
+command prompt on Windows. Starting it from a file manager instead differs by platform:
+
+| | Start from the file manager with |
+| --- | --- |
+| Windows | `TopSpeed.Server.exe` itself. It opens its own console window. |
+| macOS | `Start Server.command`, which Finder opens in Terminal. |
+| Linux | `start-server.sh`, choosing **Run in Terminal** when the file manager asks. |
+
+On macOS and Linux, opening `TopSpeed.Server` itself from the file manager does not give you
+a window. macOS reads the dot in its name as a file extension and says nothing can open it. A
+Linux desktop runs it, but with no terminal attached, so the server starts in the background
+with nothing to show: it is running and serving players, and the way to reach it is to open a
+terminal in that folder and run `./TopSpeed.Server` again, which attaches to it (see
+"Attaching a window"). Choosing plain **Run** rather than **Run in Terminal** for
+`start-server.sh` does the same.
+
+The console prints what the server is doing and takes commands. Type `help` for the list.
+
 | Command | What it does |
 | --- | --- |
 | `help` | List the commands. |
 | `options` | Open the settings menu. |
-| `players` | List connected players and their protocol versions. |
+| `players` | List connected players and their protocol versions, to see who is on and whether their game matches the server. |
 | `version` | Show the server and protocol versions. |
 | `update` | Check for a new version. See "Updating" below. |
 | `service` | Install or control this server as a system service. |
-| `shutdown` | Stop the server. |
+| `shutdown` | Tell connected players the server is closing, then stop it. |
 
-## Attaching a second window
+## Attaching a window
 
 Run the program again from a folder that already has a server running and it does **not**
-start a second one. It becomes a console onto the server already there: everything that
-server prints appears in the new window, and commands typed there are answered by it.
+start a second one. If that server has no window of its own, yours attaches to it: everything
+the server prints appears in your window, and commands typed there are answered by it.
 
-Only one window at a time may hold the console. Run another and it tells you so at once,
-whether the server's own window has it or an attached one does. When the window holding it
-closes, however it closes, the next to arrive takes its place.
+That is how you reach a server nobody is typing at:
+
+- a server installed as a service, on any platform;
+- on Linux, a server started from the file manager without a terminal (see "Starting it").
+
+A server running in a window of its own keeps its console to itself. Run the program again
+beside one and it tells you the server is already running in another window and to use that
+one, and stops. On Windows and macOS a server you start yourself always has a window, so there
+attaching is for the service.
+
+Only one window can be attached at a time. Run another while one is attached and it tells you
+so at once. When the attached window closes, however it closes, the next one can attach.
 
 In an attached window, `exit` closes that window and leaves the server running. `shutdown`
 stops the server itself. That difference matters: `exit` is about the window, `shutdown` is
@@ -79,9 +115,14 @@ about the server.
 
 ## Command line options
 
-Running the program with **any** option means you want to start a server, so it will not
-attach to one already running. The single exception is `--attach`. Passing any option also
-mirrors the log to the console.
+With no options at all, the program starts a server, unless one is already running from this
+folder, in which case it attaches to it (see "Attaching a window").
+
+An option that configures the server, such as `--port`, means you want a server started with
+it, so the program never attaches when given one. If a server is already running from this
+folder, it says so and stops instead, without saving the option. `--attach` does the
+opposite: it only ever attaches, and starts nothing. `--help` and the service options below
+start nothing either. Passing an option also mirrors the log to the console.
 
 An option it does not recognise stops it before it does anything: it says which one and shows
 the help. The same goes for an option given without its value, such as `--port` on its own.
@@ -97,6 +138,9 @@ Nothing is started, so a slip can never leave a server running that you did not 
 | `--log-file <path>` | Write the log here. Starts a fresh file each run rather than appending. |
 | `--attach` | Attach to the server running in this folder. If there is none, it says so and stops. |
 | `-h`, `--help` | Show the built-in help. |
+
+The first three are also saved into `settings.json`, so they stay in force on later runs until
+you change them again.
 
 These act on the service for this folder rather than starting a server:
 
@@ -116,6 +160,131 @@ there is no order to remember.
 There is one more, `--service`, which you never need to type. It is how a service manager
 starts the program, and the installer writes it into the registration. Typed by hand it does
 nothing but explain itself.
+
+## Letting players connect
+
+The server uses two ports:
+
+| Port | Default | Used for |
+| --- | --- | --- |
+| Gameplay | 28630 | Everything players do. This is the port they connect to. |
+| Discovery | 28631 | Answering games on the same local network that are searching for servers. |
+
+If you change the gameplay port, tell your players, because they have to give it as well as
+the address. A saved server in the game has a port field of its own; when typing an address
+with "Enter the IP address or domain manually", they put the port after it, as `host:port`.
+
+A server takes players from your local network and from the internet at the same time; there
+is no mode to choose. Which of them can reach it is decided by your router and firewall, not
+by the server. Forward the gameplay port and players on the internet can join alongside those
+at home. Leave it unforwarded and only your local network can reach it, which is the way to
+keep a server private to the people there.
+
+### On a local network
+
+Start the server, then on any machine on the same network open the game and choose "Join a game
+on the local network". The game asks every machine on the network whether it is running a
+server, and yours answers on the discovery port.
+
+If nothing is found, the server may still be working. Discovery can be blocked by router
+settings such as AP isolation, client isolation or a guest network, by some VPNs, or by a
+firewall. Connect by the server machine's local IP address instead, using "Enter the IP
+address or domain manually" in the game. If that works, the server is fine and only discovery
+is blocked. If it does not, allow the server program through the firewall on the server
+machine, and check that the server is running.
+
+Discovery also works over some virtual network tools, such as Radmin VPN, that put machines
+in different places on one shared network.
+
+### Over the internet
+
+Players on the internet connect by address, either typed in or saved in the game, so the
+gameplay port has to be reachable from outside. That usually means two things:
+
+- forwarding the gameplay port on your router to the machine running the server;
+- allowing that same port through the firewall on that machine.
+
+The discovery port is not needed for this, and on a rented server or VPS you can ignore it.
+Only forward it if you know your network setup needs it.
+
+Then give players your public host name or IP address, and the port if it is not 28630. A
+host name rather than a bare IP address keeps working when your connection's address changes;
+free dynamic DNS services can provide one for a home connection.
+
+If players can reach the machine but cannot join, check in this order: the address they are
+using, the forwarded port, the firewall on the server machine, and whether the server is
+actually listening on the port you expect. The server prints its port when it starts, and the
+window title shows it too.
+
+## What players can use
+
+Four feature flags turn major features on or off for everyone on the server. They are all on
+by default. Change them from `options` in the console, or in `settings.json` under `features`.
+
+- `text_chat` enables global and per-room text chat. With it off, the chat shortcuts in the
+  game have no effect and chat history stays empty for everything that happens after the flag
+  is turned off.
+- `voice_chat` enables the voice relay used by the communicator. With it off, communicator
+  transmissions are silently dropped by the server; players can still turn their own
+  communicator on, but no audio reaches anyone else. Media streamed through the communicator
+  goes through this flag too.
+- `custom_tracks` enables custom tracks across the whole server. With it off, room hosts cannot
+  turn on the "Custom tracks" game rule, and the server's custom track catalog is not offered.
+  Built-in tracks are unaffected.
+- `custom_vehicles` enables custom vehicles across the whole server. With it off, room hosts
+  cannot turn on the "Custom vehicles" game rule, and the server's custom vehicle catalog is not
+  offered. Built-in vehicles are unaffected.
+
+Even with `custom_tracks` or `custom_vehicles` on, a room only uses them once its host turns
+on the matching game rule, which is off in every new room.
+
+Changes to feature flags apply to whatever arrives after the change. A player in the middle of
+a transmission, chat message or upload usually finishes it; the next one honours the new flag.
+
+## Custom tracks and vehicles
+
+The server can offer custom tracks and custom vehicles to every room on it. The game guide's
+section on custom content explains what players see and how their game fetches what it needs.
+
+### Tracks
+
+Create a folder named `Tracks` next to the server program and put one complete track package
+in it per track. A package is the whole folder you would put in the game's own `Tracks` folder:
+the track's `.tsm` file and every sound or other file it refers to, in the same place relative
+to the `.tsm`. A `.tsm` on its own is only enough for a track that uses no files of its own,
+because the server finds a track's sounds relative to its `.tsm`.
+
+Subfolders are searched, so a layout like `Tracks/<track name>/track.tsm`, plus whatever sound
+folders the package needs, works, and you can group packages into folders of your own.
+
+The server reads `Tracks` when it starts and again whenever a room host opens the custom track
+list, so a package you add appears without a restart. A restart is still the cleanest way to
+refresh after changing many at once. A package whose `.tsm` is broken or unsupported, or refers
+to sound files that are not beside it, is skipped with a warning in the console.
+
+### Tracks uploaded by room hosts
+
+A room host can also upload a track from their own game, with "Upload a local track" in their
+room. The server checks it and adds it to the same list, so other rooms can choose it too.
+
+Uploaded tracks are kept in the server's memory, not written to disk. They last until the
+server stops, so a restart or an update clears them. The server also keeps no more than 50
+custom tracks in memory at once, and when it needs room it drops the one used least recently,
+never one a room has chosen. Tracks in the `Tracks` folder come back the next time the folder
+is read; uploaded ones do not. **A track you want to keep offering belongs in the `Tracks`
+folder.**
+
+A track package can be at most 32 MB, and no single file in it more than 8 MB.
+
+### Vehicles
+
+Put custom vehicles, `.tsv` files with their sound files, in a folder named `Vehicles` next to
+the server program. Subfolders are searched here too. Changes are picked up the next time
+someone lists the custom vehicles.
+
+There is no way to upload a vehicle to a server, and that is deliberate. Uploading would let
+anyone add a vehicle to the list, including one with a familiar name but far better
+performance, so which vehicles a server offers stays with whoever runs it.
 
 ## Running as a service
 
@@ -162,6 +331,13 @@ both work. That matters: a server running as root leaves files in its own folder
 account cannot replace when it updates. The sections below cover the details, including a
 machine with no `sudo` and one where root is the only account.
 
+The service starts as soon as it is installed. The exception is when you still have a server
+open from the same folder, since only one can run there. The service is then installed without
+being started, and says so: close that server and use `--service-start`, or leave it to start
+with the machine.
+
+On Linux this needs a system that uses systemd, as nearly all of them do.
+
 `--service-uninstall`, `--service-start`, `--service-stop` and `--service-restart` work the same
 way. Run any of them without `sudo` and nothing happens except that you are told the command to
 run, with the full path already filled in so you can paste it from wherever you are.
@@ -195,25 +371,35 @@ started with `sudo` is.
 
 ### Installing on a machine without sudo
 
-Debian offers a root password during installation, and choosing one leaves your own account
-**out of the `sudo` group entirely**. On such a machine `sudo ./TopSpeed.Server --service-install`
-fails with "is not in the sudoers file", and `su` is the ordinary way to become root.
+Not every Linux system gives your account `sudo`. Some installers offer to set a root password,
+and setting one leaves your own account **out of `sudo` entirely**; Debian's is one of them.
+Minimal and server installs sometimes leave `sudo` out altogether. On such a machine
+`sudo ./TopSpeed.Server --service-install` fails, usually with "is not in the sudoers file" or
+"command not found", and `su` is the ordinary way to become root.
 
-That works. Become root however that machine expects, then install:
+That works. Become root however that machine expects, then install from the server folder:
 
 ```
 ./TopSpeed.Server --service-install
 ```
 
-The service is registered to run as the account that owns the server folder — which is you, not
-root — because that is read from the folder itself rather than from how root was reached.
+Plain `su` keeps you in the folder you were in. `su -` starts you in root's home folder instead,
+so go back to the server folder first. Either way, type `exit` afterwards: everything typed in
+that shell runs as root until you leave it. To run just the one command and come straight back,
+use `su -c "./TopSpeed.Server --service-install"` from the server folder.
 
-If you would rather have `sudo` anyway, become root and add yourself to it, then log out and
-back in:
+The service is registered to run as the account that owns the server folder, which is you, not
+root, because that is read from the folder itself rather than from how root was reached.
+
+If you would rather have `sudo` anyway, become root and add yourself to the group your system
+uses for it, then log out and back in. That group is `sudo` on Debian and Ubuntu, and `wheel`
+on Fedora, Arch and many others:
 
 ```
 usermod -aG sudo yourname
 ```
+
+If `sudo` itself is not installed, install its package first with the system's package manager.
 
 ### When root is your only account
 
@@ -229,14 +415,9 @@ folder that belongs to you is the mistake, however root was reached, and is.
 Installing the service is unaffected either way. That runs as root deliberately, registers the
 service to run as whoever owns the folder, and exits.
 
-`service status` needs no `sudo` at all. **On Linux it answers properly**: systemd will say
-whether a unit is installed, whether it is running and whether it starts with the machine
-without asking for any rights, so the server asks on your behalf. For more detail than it
-reports, `systemctl status <name>` with the name the install gave you.
-
-**On macOS it cannot.** Reading the system domain with `launchctl print` requires root, so there
-is nothing to ask and the server says so instead, naming the command. Run
-`sudo launchctl print system/<name>` yourself.
+`service status` needs no `sudo` at all. It says whether the service is installed, whether it is
+running and whether it starts with the machine. For more detail than that, use the name it
+gives you: `systemctl status <name>` on Linux, or `launchctl print system/<name>` on macOS.
 
 ### Where it cannot be installed
 
@@ -282,6 +463,9 @@ mistyped word:
    connected it installs immediately.
 3. `update` after that reports what is scheduled; it never starts a second one.
 
+If the download fails, or the server cannot reach the internet when it comes to install, the
+update stays approved and is tried again an hour later.
+
 Type `update --force` when you do not want to wait. It runs the update through to the end
 from wherever it has got to: at a server with nothing pending it checks, downloads and
 installs in one go, and any connected players are disconnected. If the server is instead
@@ -297,8 +481,8 @@ restarting is usually the quickest way to get a waiting update applied.
 A new version appears in the update list as soon as it is tagged, but the files to download
 are only published once that version finishes building. In between, the server reports that
 the download is not available yet and checks again, first after twenty minutes, then after
-forty, then hourly. It says so when it first notices, once more after the second try, and
-then stays quiet until it either succeeds or gives up after twenty-three hours.
+forty, then hourly. It says so each time, until it either succeeds or gives up after
+twenty-three hours.
 
 This is normal for a short while after a release. If it never resolves, that version's build
 did not complete, and the server returns to its usual daily schedule.
@@ -392,11 +576,27 @@ before it had that name still has the old `Updater`; that one runs the next upda
 
 If an update is cut off partway, the next one clears away what it left behind.
 
+## Looking after a live server
+
+Avoid disruptive changes while players are preparing or racing. An update approved with
+`update` already waits for the last player to leave, and the server comes back by itself. For
+anything else that needs a restart, such as a different port, announce it first, wait for the
+current race to finish, stop the server with `shutdown`, make the change, and start it again.
+
+After an update or a change to its settings, try the server before inviting players back:
+connect with the game, create a room, start a short race, finish or leave it, then disconnect
+and connect once more. That short check catches the usual mistakes: a wrong port, a blocked
+firewall, missing content, a version players cannot connect with, or a server that starts but
+cannot actually host a room.
+
 ## Settings
 
 The server keeps its configuration in `settings.json`, saved beside the server program. It is
 created with defaults the first time the server runs. Everything here can also be changed from
 the console by typing `options`. Update checking is described under "Updating" above.
+
+Ports are safest changed with a restart straight after, because connected players and your
+router's forwarding already depend on the old values.
 
 ### Logging
 
@@ -451,12 +651,12 @@ overrides the levels. See "Command line options" above.
 | --- | --- |
 | `Language` | Language used for server messages. |
 | `Port` | Port players connect to. Default 28630. |
-| `DiscoveryPort` | Port used to advertise the server on a local network. Default 28631. |
+| `DiscoveryPort` | Port used to answer games searching the local network. Default 28631. |
 | `MaxPlayers` | Maximum connected players. |
 | `Motd` | Message of the day shown to players when they join. |
 | `UpdateRuntimeAssetTag` | Which build to download when updating. `auto` picks the one matching this machine. |
-| `features` | Turns custom tracks, custom vehicles, text chat and voice chat on or off for the whole server. The game guide's Dedicated Server Guide section describes each one. |
+| `features` | Turns custom tracks, custom vehicles, text chat and voice chat on or off for the whole server. See "What players can use" above. |
 | `moderation` | Call sign rules: maximum length, whether repeated letters are blocked, and whether duplicates are allowed. |
 
-`Port`, `MaxPlayers` and `Motd` can also be set for a single run with `--port`,
-`--max-players` and `--motd`.
+`Port`, `MaxPlayers` and `Motd` can also be set from the command line with `--port`,
+`--max-players` and `--motd`. What you give there is saved here, not used for one run only.

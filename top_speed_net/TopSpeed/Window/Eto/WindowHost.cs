@@ -25,7 +25,8 @@ namespace TopSpeed.Windowing.Eto
         private bool _loadedRaised;
         private bool _submitPending;
         private bool _cancelPending;
-        private bool _textInputActive;
+        private volatile bool _textInputActive;
+        private volatile bool _windowFocused;
         private string _submittedText = string.Empty;
 
         public event Action? Loaded;
@@ -34,6 +35,8 @@ namespace TopSpeed.Windowing.Eto
         public event Action<InputKey>? KeyUp;
 
         public IntPtr NativeHandle { get; private set; }
+
+        public bool HasKeyboardFocus => _windowFocused && !_textInputActive;
 
         internal Form MainForm => _window;
 
@@ -52,6 +55,7 @@ namespace TopSpeed.Windowing.Eto
             _window.Closed += OnClosed;
             _window.KeyDown += OnWindowKeyDown;
             _window.KeyUp += OnWindowKeyUp;
+            _window.GotFocus += OnWindowGotFocus;
             _window.LostFocus += OnWindowLostFocus;
             _root = new Drawable
             {
@@ -141,6 +145,7 @@ namespace TopSpeed.Windowing.Eto
             _window.Closed -= OnClosed;
             _window.KeyDown -= OnWindowKeyDown;
             _window.KeyUp -= OnWindowKeyUp;
+            _window.GotFocus -= OnWindowGotFocus;
             _window.LostFocus -= OnWindowLostFocus;
             _root.KeyDown -= OnWindowKeyDown;
             _root.KeyUp -= OnWindowKeyUp;
@@ -223,6 +228,8 @@ namespace TopSpeed.Windowing.Eto
 
         private void OnWindowKeyDown(object? sender, KeyEventArgs e)
         {
+            // A key arriving here means the window has the keyboard, whatever the focus events said.
+            _windowFocused = true;
             if (_textInputActive)
                 return;
             EmitKeyDown(e.KeyData);
@@ -280,8 +287,14 @@ namespace TopSpeed.Windowing.Eto
                 return;
         }
 
+        private void OnWindowGotFocus(object? sender, EventArgs e)
+        {
+            _windowFocused = true;
+        }
+
         private void OnWindowLostFocus(object? sender, EventArgs e)
         {
+            _windowFocused = false;
             ReleaseAllKeys();
         }
 

@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: top_speed\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-16 02:34-0500\n"
-"PO-Revision-Date: 2026-12-29 15:55\n"
+"PO-Revision-Date: 2026-12-29 22:21\n"
 "Last-Translator: \n"
 "Language-Team: Vietnamese\n"
 "Language: vi_VN\n"
@@ -339,6 +339,10 @@ msgstr "Cả hai phím Control"
 #: top_speed_net/TopSpeed/Input/Display/Text.cs
 msgid "Both Shift keys"
 msgstr "Cả hai phím Shift"
+
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid "Both trackpads"
+msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Actions/Room.cs
 msgid "Bots can only be managed by the host in race-with-bots rooms."
@@ -778,6 +782,10 @@ msgstr "Đã chọn tay cầm. {0}."
 
 #: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
 msgid "Controller selection"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid "Controller tilt steering"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Input/Backends/Sdl/Discovery/Display.cs
@@ -1612,6 +1620,10 @@ msgstr "Thực ra tôi không có gì thú vị để ghi ở đây cả, kể c
 msgid "If you leave race preparation now, the current game will be canceled for everyone in this room."
 msgstr "Nếu bạn thoát khỏi phần chuẩn bị đua lúc này, cuộc đua hiện tại sẽ bị hủy đối với mọi người trong phòng."
 
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid "In a race, swipe up for fuel, down for speed, left for tires, or right for the lap number. Click a trackpad for a summary."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Menu/Build/Options/Game.cs
 msgid "Include custom tracks in randomization"
 msgstr "Bao gồm cả đường đua tùy chỉnh vào lựa chọn ngẫu nhiên"
@@ -2038,6 +2050,10 @@ msgstr "Cần gạt trái sang phải"
 #: top_speed_net/TopSpeed/Input/Display/Text.cs
 msgid "Left stick up"
 msgstr "Cần gạt trái lên"
+
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid "Left trackpad"
+msgstr ""
 
 #: top_speed_net/TopSpeed/Input/Display/Text.cs
 msgid "Left trigger"
@@ -3304,6 +3320,10 @@ msgstr "Cần gạt phải sang phải"
 msgid "Right stick up"
 msgstr "Cần gạt phải lên"
 
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid "Right trackpad"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Input/Display/Text.cs
 msgid "Right trigger"
 msgstr "Cò phải"
@@ -3821,6 +3841,10 @@ msgstr "Nổ máy"
 msgid "Start the game"
 msgstr "Bắt đầu cuộc đua"
 
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid "Steam Controller trackpad reports"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Input/Drive/Bind.cs
 msgid "Steer left"
 msgstr "Đánh lái trái"
@@ -4285,6 +4309,10 @@ msgstr "Ga"
 #: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
 msgid "Throttle pedal direction"
 msgstr "Hướng bàn đạp ga"
+
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid "Tilt a motion-capable controller left or right like a steering wheel. Bring both grips to the same height to center the steering."
+msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Build/Core.cs
 msgid "Time trial"
@@ -5278,6 +5306,11 @@ msgstr "nhiên liệu phải nằm trong khoảng từ {0} đến {1} lít."
 
 #: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
 #, csharp-format
+msgid "fuel {0:F0} percent"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
+#, csharp-format
 msgid "fuel {0:F1} gallons, {1:F0} percent"
 msgstr "nhiên liệu {0:F1} galon, {1:F0} phần trăm"
 
@@ -5707,6 +5740,11 @@ msgstr "tire_width phải từ 20 đến 450 mm."
 
 #: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
 #, csharp-format
+msgid "tires {0:F0} percent wear"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
+#, csharp-format
 msgid "tires {0:F0} percent wear, {1:F0} degrees Celsius, {2}, {3}"
 msgstr "lốp mòn {0:F0} phần trăm, {1:F0} độ C, {2}, {3}"
 
@@ -5767,6 +5805,11 @@ msgstr "đã đi được {0:F0} feet"
 
 #: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
 #, csharp-format
+msgid "{0:F0} kilometers per hour"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
+#, csharp-format
 msgid "{0:F0} kilometers per hour, {1:F0} RPM, {2:F0} horsepower"
 msgstr "{0:F0} km/h, {1:F0} vòng/phút, {2:F0} mã lực"
 
@@ -5774,6 +5817,11 @@ msgstr "{0:F0} km/h, {1:F0} vòng/phút, {2:F0} mã lực"
 #, csharp-format
 msgid "{0:F0} meters traveled"
 msgstr "đã đi được {0:F0} mét"
+
+#: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
+#, csharp-format
+msgid "{0:F0} miles per hour"
+msgstr ""
 
 #: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
 #, csharp-format
@@ -5982,6 +6030,11 @@ msgstr "{0}, game {1} với {2} người, tối đa {3} người chơi"
 #, csharp-format
 msgid "{0}, {1}, using {2}."
 msgstr "{0}, {1}, sử dụng {2}."
+
+#: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
+#, csharp-format
+msgid "{0}. {1}. {2}. {3}."
+msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Drive/Results/ResultCatalog.cs
 #, csharp-format

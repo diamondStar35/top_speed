@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: top_speed\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-16 02:34-0500\n"
-"PO-Revision-Date: 2026-12-29 15:55\n"
+"PO-Revision-Date: 2026-12-29 22:21\n"
 "Last-Translator: \n"
 "Language-Team: Spanish\n"
 "Language: es_ES\n"
@@ -338,6 +338,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Input/Display/Text.cs
 msgid "Both Shift keys"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid "Both trackpads"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Multiplayer/Rooms/Actions/Room.cs
@@ -778,6 +782,10 @@ msgstr "Controlador seleccionado. {0}."
 
 #: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
 msgid "Controller selection"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid "Controller tilt steering"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Input/Backends/Sdl/Discovery/Display.cs
@@ -1612,6 +1620,10 @@ msgstr "Realmente no tengo nada interesante que poner aquí, ni siquiera el secr
 msgid "If you leave race preparation now, the current game will be canceled for everyone in this room."
 msgstr ""
 
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid "In a race, swipe up for fuel, down for speed, left for tires, or right for the lap number. Click a trackpad for a summary."
+msgstr ""
+
 #: top_speed_net/TopSpeed/Menu/Build/Options/Game.cs
 msgid "Include custom tracks in randomization"
 msgstr "Incluir pistas personalizadas en la aleatorización"
@@ -2037,6 +2049,10 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Input/Display/Text.cs
 msgid "Left stick up"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid "Left trackpad"
 msgstr ""
 
 #: top_speed_net/TopSpeed/Input/Display/Text.cs
@@ -3304,6 +3320,10 @@ msgstr ""
 msgid "Right stick up"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid "Right trackpad"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Input/Display/Text.cs
 msgid "Right trigger"
 msgstr ""
@@ -3821,6 +3841,10 @@ msgstr "Arrancar el motor"
 msgid "Start the game"
 msgstr ""
 
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid "Steam Controller trackpad reports"
+msgstr ""
+
 #: top_speed_net/TopSpeed/Input/Drive/Bind.cs
 msgid "Steer left"
 msgstr "Girar a la izquierda"
@@ -4284,6 +4308,10 @@ msgstr "Acelerador"
 #: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
 msgid "Throttle pedal direction"
 msgstr "Dirección del pedal del acelerador"
+
+#: top_speed_net/TopSpeed/Menu/Build/Options/Controls.cs
+msgid "Tilt a motion-capable controller left or right like a steering wheel. Bring both grips to the same height to center the steering."
+msgstr ""
 
 #: top_speed_net/TopSpeed/Menu/Build/Core.cs
 msgid "Time trial"
@@ -5277,6 +5305,11 @@ msgstr ""
 
 #: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
 #, csharp-format
+msgid "fuel {0:F0} percent"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
+#, csharp-format
 msgid "fuel {0:F1} gallons, {1:F0} percent"
 msgstr ""
 
@@ -5706,6 +5739,11 @@ msgstr "tire_width debe estar entre 20 y 450 mm."
 
 #: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
 #, csharp-format
+msgid "tires {0:F0} percent wear"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
+#, csharp-format
 msgid "tires {0:F0} percent wear, {1:F0} degrees Celsius, {2}, {3}"
 msgstr ""
 
@@ -5766,6 +5804,11 @@ msgstr "{0:F0} pies recorridos"
 
 #: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
 #, csharp-format
+msgid "{0:F0} kilometers per hour"
+msgstr ""
+
+#: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
+#, csharp-format
 msgid "{0:F0} kilometers per hour, {1:F0} RPM, {2:F0} horsepower"
 msgstr "{0:F0} kilómetros por hora, {1:F0} RPM, {2:F0} caballos de fuerza"
 
@@ -5773,6 +5816,11 @@ msgstr "{0:F0} kilómetros por hora, {1:F0} RPM, {2:F0} caballos de fuerza"
 #, csharp-format
 msgid "{0:F0} meters traveled"
 msgstr "{0:F0} metros recorridos"
+
+#: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
+#, csharp-format
+msgid "{0:F0} miles per hour"
+msgstr ""
 
 #: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
 #, csharp-format
@@ -5981,6 +6029,11 @@ msgstr "{0}, {1} juego con {2} personas, máximo {3} jugadores"
 #, csharp-format
 msgid "{0}, {1}, using {2}."
 msgstr "{0}, {1}, usando {2}."
+
+#: top_speed_net/TopSpeed/Drive/Session/Systems/CoreRequests.cs
+#, csharp-format
+msgid "{0}. {1}. {2}. {3}."
+msgstr ""
 
 #: top_speed_net/TopSpeed/Game/Drive/Results/ResultCatalog.cs
 #, csharp-format

@@ -74,6 +74,48 @@ namespace TopSpeed.Updater
             }
         }
 
+        /// <summary>
+        /// Brings the program back after an update, or leaves that to whoever owns it. A server
+        /// running as a service must only be started by its service manager: one started here
+        /// would hold the folder while the service itself still reads as stopped.
+        /// </summary>
+        public static void Restart(Options options, Log log)
+        {
+            Marker.Clear(options.TargetDir, log);
+            if (options.StartService)
+                StartService(options, log);
+            else if (options.NoRestart)
+                log.Write("Restart left to the service manager.");
+            else
+                StartGame(options, log);
+        }
+
+        /// <summary>
+        /// Windows only restarts a service it thinks has crashed, so the updated server is asked
+        /// to start its own service. Nothing depends on that working: a service that stays
+        /// stopped is still there for its manager or its owner to start.
+        /// </summary>
+        private static void StartService(Options options, Log log)
+        {
+            var executable = Platform.ResolveExecutable(options.TargetDir, options.GameName);
+            if (!File.Exists(executable))
+                throw new FileNotFoundException("The updated executable was not found.", executable);
+            using (var process = Process.Start(new ProcessStartInfo
+            {
+                FileName = executable,
+                WorkingDirectory = Path.GetDirectoryName(executable),
+                Arguments = "--service-start",
+                UseShellExecute = false,
+                CreateNoWindow = true
+            }))
+            {
+                if (process == null)
+                    throw new InvalidOperationException("The updated service could not be started.");
+                process.WaitForExit();
+                log.Write("Service start finished with exit code " + process.ExitCode + ".");
+            }
+        }
+
         public static void StartGame(Options options, Log log)
         {
             var executable = Platform.ResolveExecutable(options.TargetDir, options.GameName);

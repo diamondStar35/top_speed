@@ -25,12 +25,12 @@ def normalize(path: str) -> str:
     return value
 
 
-def verify_archive(archive_path: Path, prefix: str) -> int:
+def verify_archive(archive_path: Path, prefix: str, required: tuple[str, ...]) -> int:
     if not archive_path.is_file():
         print(f"Missing archive: {archive_path}", file=sys.stderr)
         return 1
 
-    expected = {normalize(f"{prefix}/{name}") for name in REQUIRED_DOCS}
+    expected = {normalize(f"{prefix}/{name}") for name in required}
     with zipfile.ZipFile(archive_path, "r") as archive:
         entries = {normalize(name) for name in archive.namelist()}
 
@@ -45,13 +45,13 @@ def verify_archive(archive_path: Path, prefix: str) -> int:
     return 0
 
 
-def verify_directory(directory_path: Path, prefix: str) -> int:
+def verify_directory(directory_path: Path, prefix: str, required: tuple[str, ...]) -> int:
     if not directory_path.is_dir():
         print(f"Missing directory: {directory_path}", file=sys.stderr)
         return 1
 
     missing: list[str] = []
-    for name in REQUIRED_DOCS:
+    for name in required:
         relative = Path(prefix) / name if prefix else Path(name)
         full_path = directory_path / relative
         if not full_path.is_file():
@@ -72,20 +72,27 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--archive", type=Path, help="Zip/APK file to inspect.")
     parser.add_argument("--directory", type=Path, help="Directory to inspect.")
     parser.add_argument("--prefix", default="docs", help="Path prefix inside archive/directory.")
+    parser.add_argument(
+        "--require",
+        action="append",
+        metavar="NAME",
+        help="A file that must be present under the prefix. Repeatable. Defaults to the game's guides.",
+    )
     args = parser.parse_args()
 
     if bool(args.archive) == bool(args.directory):
         parser.error("Specify exactly one of --archive or --directory.")
 
     args.prefix = normalize(args.prefix)
+    args.require = tuple(args.require) if args.require else REQUIRED_DOCS
     return args
 
 
 def main() -> int:
     args = parse_args()
     if args.archive:
-        return verify_archive(args.archive, args.prefix)
-    return verify_directory(args.directory, args.prefix)
+        return verify_archive(args.archive, args.prefix, args.require)
+    return verify_directory(args.directory, args.prefix, args.require)
 
 
 if __name__ == "__main__":

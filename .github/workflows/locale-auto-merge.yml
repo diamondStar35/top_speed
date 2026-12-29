@@ -2,15 +2,6 @@ name: Locale Auto Merge
 
 on:
   workflow_dispatch:
-  pull_request_target:
-    types:
-      - opened
-      - reopened
-      - synchronize
-      - ready_for_review
-    branches:
-      - main
-      - master
   check_suite:
     types:
       - completed
@@ -41,12 +32,7 @@ jobs:
             const allowedBaseBranches = new Set(["main", "master"]);
             const prNumbers = new Set();
 
-            if (context.eventName === "pull_request_target") {
-              const pr = context.payload.pull_request;
-              if (pr) {
-                prNumbers.add(pr.number);
-              }
-            } else if (["workflow_run", "workflow_dispatch"].includes(context.eventName)) {
+            if (["workflow_run", "workflow_dispatch"].includes(context.eventName)) {
               // Workflow runs can contain stale PR references. Discover the current locale
               // PR in this repository even when the event lists unrelated pull requests.
               const openPrs = await github.paginate(github.rest.pulls.list, {

@@ -1,11 +1,12 @@
 {
-  "version": "2026.8.29.1",
-  "serverVersion": "2026.11.19.1",
+  "version": "2026.12.30.1",
+  "serverVersion": "2026.12.30.1",
   "changes": [
-    "Rewrote bot driving behavior. Bots learn how to use brakes when necessary, slow down or accelerate based on incoming turns, avoid obstacles, and hard difficulty mode is a serious hard mode now.",
-    "Fixed a long-standing bug where when another vehicle crosses the finish line, the player would only hear it's sound and the sound would get cut completely instead of slowing down."
+    "This is the last version for this year. Happy new year everyone!",
+    "Improvements to Mac builds such as fixing the problem of arrow keys getting stuck in menus.",
+    "Joystick and controller improvements. The game detects multiple controllers more reliably, and the ability to use controller track pad to perform certain game actions, as well as support for motion-capable controllers."
   ],
   "serverChanges": [
-    "Hopefully fixed bot behaviors on some tracks where they wouldn't plan and turn properly on the road."
+    "The server now has a system service that can be installed. Existing windows attach automatically if there is one already running."
   ]
 }

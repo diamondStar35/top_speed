@@ -5,14 +5,14 @@ namespace TopSpeed.Protocol
     {
         // Client release version used by updater checks and release packaging.
         public const ushort ClientYear = 2026;
-        public const byte ClientMonth = 8;
-        public const byte ClientDay = 29;
+        public const byte ClientMonth = 12;
+        public const byte ClientDay = 30;
         public const byte ClientRevision = 1;
 
         // Server release version used by updater checks and packaging.
         public const ushort ServerYear = 2026;
-        public const byte ServerMonth = 11;
-        public const byte ServerDay = 19;
+        public const byte ServerMonth = 12;
+        public const byte ServerDay = 30;
         public const byte ServerRevision = 1;
     }
 

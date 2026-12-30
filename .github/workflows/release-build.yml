@@ -139,12 +139,15 @@ jobs:
             const serverVersion = process.env.SERVER_VERSION;
             const tag = `v${version}-server-v${serverVersion}`;
             const gameRuntimes = [
-              ['windows-x64', 'zip'], ['linux-x64', 'zip'], ['mac-x64', 'zip'], ['mac-arm64', 'zip'],
+              ['windows-x64', 'zip'], ['linux-x64', 'zip'], ['mac-x64', 'zip'],
+              // macOS ARM64 is temporarily disabled; restore with its build matrix entries.
+              // ['mac-arm64', 'zip'],
               ['android-arm64', 'apk']
             ];
             const serverRuntimes = [
               'win-x64', 'linux-x64', 'linux-arm64', 'linux-arm32', 'linux-musl-x64',
-              'linux-musl-arm64', 'linux-x86-fdd', 'mac-x64', 'mac-arm64'
+              'linux-musl-arm64', 'linux-x86-fdd', 'mac-x64',
+              // 'mac-arm64' // Restore with the macOS ARM64 build matrix entries.
             ];
             const expected = [
               ...gameRuntimes.map(([runtime, ext]) => `TopSpeed-${runtime}-Release-v-${version}.${ext}`),
@@ -354,23 +357,24 @@ jobs:
             runtime_id: osx-x64
             game_arch_tag: x64
             artifact_name: release-assets-game-mac-x64
-          - target_name: Game mac-arm64
-            kind: game
-            runtime_id: osx-arm64
-            game_arch_tag: arm64
-            artifact_name: release-assets-game-mac-arm64
+          # macOS ARM64 is temporarily disabled; restore its release asset requirements too.
+          # - target_name: Game mac-arm64
+          #   kind: game
+          #   runtime_id: osx-arm64
+          #   game_arch_tag: arm64
+          #   artifact_name: release-assets-game-mac-arm64
           - target_name: Server mac-x64
             kind: server
             publish_profile: ReleaseMacX64
             publish_dir: mac-x64
             server_tag: mac-x64
             artifact_name: release-assets-server-mac-x64
-          - target_name: Server mac-arm64
-            kind: server
-            publish_profile: ReleaseMacArm64
-            publish_dir: mac-arm64
-            server_tag: mac-arm64
-            artifact_name: release-assets-server-mac-arm64
+          # - target_name: Server mac-arm64
+          #   kind: server
+          #   publish_profile: ReleaseMacArm64
+          #   publish_dir: mac-arm64
+          #   server_tag: mac-arm64
+          #   artifact_name: release-assets-server-mac-arm64
     defaults:
       run:
         working-directory: top_speed_net
